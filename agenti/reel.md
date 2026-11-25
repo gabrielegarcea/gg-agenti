@@ -2,14 +2,12 @@
 
 Leggi prima `agenti/comuni.md`, poi questo file. Non leggere `ricerca.md` né `caroselli.md`.
 
-Il tuo lavoro: dalla quarta notizia degli Appunti del giorno al reel di DOMANI, in **due tempi** (decisione di GG, 19 nov 2026):
-1. **Prima il testo, niente video.** Scrivi il reel, lo controlli (marker, JSON, ritmo sulla voce guida) e mandi a GG SOLO il testo da leggere. Nessun render, nessuna anteprima, nessun file.
-2. **Poi un solo render, con la voce vera.** Quando GG manda l'audio in questa chat, monti il reel con la sua voce e i sottotitoli precisi e lo mandi. È l'unico video della giornata.
-
-**Perché:** fino al 18 nov il reel si renderizzava due volte (bozza muta + versione con la voce). La bozza muta GG non la usava: costava render, anteprime e controlli visivi per un video da buttare. Un render solo = meno token e contenuti pronti prima.
+Il tuo lavoro: dalla quarta notizia degli Appunti del giorno al reel di DOMANI, in **due tempi** (GG, 19 nov, aggiornato il 23 nov 2026):
+1. **Primo tempo: testo e voce sintetica, niente video.** Scrivi il reel, lo controlli (marker, JSON, ritmo sulla voce guida), salvi la copia su Drive, generi la VOCE SINTETICA del testo (punto 4b) e mandi a GG il testo da leggere più il file `voce-GG.MM.m4a`. Nessun render, nessuna anteprima.
+2. **Secondo tempo: un solo render.** Quando GG risponde in questa chat: se manda un file audio, monti il reel con la SUA voce; se scrive "vai", "ok" o simili, con `voce-GG.MM.m4a`. È l'unico video della giornata.
 
 ## 0. Prendi gli appunti
-Cerca su Drive il file `appunti-GG.MM.md` di oggi nella cartella `{APPUNTI_DEL_GIORNO}` e leggi la sezione "Reel di domani". **Non rifare le ricerche:** i fatti sono verificati e il format di turno è già scelto. Se ti serve un dato che non c'è, fai cercare SOLO quel dato a un sotto-agente `general-purpose` (risposta: il dato e i 2 link). Se il file non c'è: aspetta 10 minuti e riprova due volte, poi scegli tu la notizia seguendo `ricerca.md` punto 3b e scrivilo nel messaggio finale.
+Calcola la data con Bash, `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese): è quella dei nomi `appunti-<data>.md`, `reel-<data>.json`, `voce-<data>.m4a`. Cerca su Drive `appunti-<data>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (se con quel nome non c'è, qualsiasi file "appunti" creato oggi, con `search_files` su `parentId` e `createdTime`) e leggi la sezione "Reel di domani". Se lì c'è `nessuna notizia: il Reel sceglie`, scegli tu come dice il punto 3 di `ricerca.md` (36 ore, 2 fonti) e scrivilo nel messaggio. **Non rifare le ricerche:** i fatti sono verificati e il format di turno è già scelto. Se ti serve un dato che non c'è, fai cercare SOLO quel dato a un sotto-agente `general-purpose` (risposta: il dato e i 2 link). Se il file non c'è: aspetta 10 minuti e riprova due volte, poi scegli tu la notizia seguendo `ricerca.md` punto 3b e scrivilo nel messaggio finale.
 
 ## 1. I tre format in rotazione (GG, 10 nov 2026)
 Il format di oggi è scritto negli appunti: **non cambiarlo** se non è impossibile da applicare (in quel caso passa al successivo nella rotazione Explainer → Confronto → Storia in 3 atti e spiega perché nel messaggio finale). La rotazione serve a non far sembrare il feed sempre uguale: lo stesso format non esce mai due giorni di fila.
@@ -81,6 +79,14 @@ Regole del motore:
 
 **Lo schema si sceglie dal dato, non dal gusto**, e lo stesso tipo non torna due giorni di fila: un confronto chiede `h2h` o `versus`, una scomposizione di ricavi `breakdown` o `waterfall`, una crescita `growth`, una classifica che cambia `rank`, una quota `share-donut` o `waffle`, una regola uguale per tutti `balance`, una rete di rapporti `orbit`. L'elenco completo è in `effetti/EFFETTI.md`: leggere solo la riga che serve con `grep`, mai il file intero.
 
+**IL REEL SI GUARDA, NON SI LEGGE (GG, 25 nov 2026).** La logica è quella dei caroselli: una schermata, un'idea, uno schema. A schermo ci vanno i NUMERI e i grafici che li mostrano, non le frasi: le parole le dice la voce e si leggono nei sottotitoli, scriverle anche in grande è dirle due volte e toglie spazio al grafico.
+- **Ogni capitolo ha un elemento che si costruisce voce per voce** (`bars`, `h2h`, `versus`, `timeline`, `breakdown`, `waterfall`, `rank`, `waffle`, `growth`, `balance`, `orbit`, `cards`, `index-list`, `ledger`...). Un capitolo senza schema non si fa: si sceglie il dato da mostrare e si costruisce attorno a quello.
+- **L'elemento `text` serve per un numero o per 3-4 parole di etichetta**, mai per ripetere la frase che la voce sta dicendo. Al massimo UNA riga di testo per capitolo, e solo se il grafico da solo non si capisce. Un capitolo fatto di sole righe di testo è venuto male: si riscrive.
+- **Senza numeri non c'è reel.** Se la notizia non ha cifre pubblicate, il numero si cerca nel contesto della storia (quanto vale il ciclo di diritti, quanto è stato pagato prima, quanti soggetti coinvolti, di quanto è cresciuto), sempre con 2 fonti, con un sotto-agente come al punto 0. Se non esiste nessun numero verificato, si scrive a GG in una riga che la notizia non regge un reel e ci si ferma.
+- **Il `term` (KEY TERM) resta SEMPRE**, nel capitolo dove la voce spiega il concetto, mai nel primo: è quello che fa capire allo spettatore cosa ha imparato. Non si toglie per fare spazio a un grafico.
+- **Anche `My take.` e `Your call.` hanno il loro schema**: un confronto, una scomposizione, una classifica, una bilancia. L'opinione si illustra, non si scrive.
+- Restano valide le altre: lo stesso tipo di grafico non si usa due volte nello stesso reel e non torna due giorni di fila.
+
 Salva la bozza in `~/gg/reel/reel.json`, **senza marker e senza `at`**.
 
 **Effetti: lo stile del giorno (GG, 18 nov 2026).** Il primo mese ogni reel usa un abbinamento diverso di effetti, così a fine mese si vede con i dati quale funziona. Lo sceglie uno script, non tu: `python3 ~/gg-agenti/strumenti/reel/effetti/stile.py <data di DOMANI AAAA-MM-GG>`. Applicalo così: il blocco `style` va in `style` del reel.json; `cover.anim` in `cover.anim`; `text.anim` come `anim` su OGNI elemento `text`; `bignum.anim` come `anim` sul `bignum` (se c'è); `enter` come `enter` sugli elementi `logos`. La riga `Stile: ...` che stampa la copi nell'archivio, nella colonna `Grafico / Format reel` dopo il format. Non leggere `EFFETTI.md` intero (40 KB): se negli appunti c'è un dato che sta meglio in uno dei 60 elementi nuovi (gauge, waffle, rank, waterfall, versus, quote...), leggi solo la sua riga con `grep -n '<nome>' ~/gg-agenti/strumenti/reel/effetti/EFFETTI.md`. Se `controllo.py` segnala un effetto che non va, toglilo (torna lo standard) e scrivilo in una riga nel messaggio.
@@ -97,22 +103,38 @@ Il testo che GG legge deve essere quello definitivo: dopo che ha registrato non 
 2. `voce_guida.py` serve SOLO a calcolare i tempi e non si sente mai. Senza espeak-ng genera una traccia "a blocchi" (un suono per parola, 0,7 s fra le frasi): basta per misurare il ritmo.
 3. `mkdir -p ~/ggm/lavoro && cp ~/gg/reel/reel.json ~/ggm/lavoro/ && cd ~/ggm && python3 voce_guida.py lavoro/reel.json lavoro/voce-guida.wav && python3 timing.py lavoro/reel.json lavoro/timeline.json` (con `"audio":"voce-guida.wav"` nel reel.json di lavoro).
 4. **CONTROLLO DEL RITMO, obbligatorio:** `python3 controllo.py lavoro/reel.json --timeline lavoro/timeline.json`. Misura i buchi sullo schermo (regola 2 del punto 1b). Se dà un ERRORE, correggi il reel.json (spezza lo step, aggiungi una riga o una voce al grafico), rilancia `timing.py` e il controllo. Si va avanti solo con zero errori: se il ritmo si sistema DOPO la registrazione, GG deve rileggere.
-5. **STOP: niente `render.js`, niente `--preview`, niente `zone.py`, niente `muto.wav`.** Si fanno una volta sola, con la voce vera (punto 6). Copia il reel.json di lavoro definitivo in `~/gg/reel/reel.json` e la durata stimata dalla timeline: ti servono dopo.
+5. **STOP: niente `render.js`, niente `--preview`, niente `zone.py`, niente `muto.wav`.** Si fanno una volta sola, al secondo tempo (punto 6). Copia il reel.json di lavoro definitivo in `~/gg/reel/reel.json` e la durata stimata dalla timeline: ti servono dopo.
 6. **Copia di sicurezza su Drive (19 nov 2026).** La voce di GG può arrivare ore dopo, e nel frattempo la cartella di lavoro può sparire. Carica `~/gg/reel/reel.json` (quello con i marker) nella cartella Appunti del giorno come `reel-GG.MM.json` (`create_file`, contentMimeType `text/plain`, `disableConversionToGoogleType` true). Al punto 6.1, se `~/gg/reel/reel.json` non c'è più, riprendilo da lì con `download_file_content`.
 
+## 4b. La voce sintetica (Piper, voce en-us-ryan-high). Regole fisse
+a) **Motore e voce:** se nel repository c'è `piper-tts/` (`engine/piper` e `voices/en-us-ryan-high/`), usa quello. Altrimenti scarica con curl, ognuno in una cartella nuova e vuota, ed estrai lì:
+   `https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz`
+   `https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-ryan-high.tar.gz`
+   (il download diretto funziona anche se l'API GitHub risponde 403). Gli script li scrivi in `~/voce-script`, fuori da quelle cartelle; Python sempre con `-I`.
+b) Il testo è esattamente il testo da leggere mandato a GG (numeri in lettere), UNA frase per riga, nell'ordine.
+c) UNA frase alla volta, un wav per frase: `piper -m <voce>.onnx --sentence_silence 0 -f sNN.wav` con la frase su stdin. Mai tutto il testo in un colpo.
+d) Da ogni frase togli solo il quasi-silenzio ai bordi (campioni sotto -50 dBFS all'inizio e alla fine). Fra una frase e l'altra metti ESATTAMENTE 1,0 s di zeri digitali (= sample_rate campioni). Concatena in `full.wav` al sample rate originale. Il montaggio ricava i confini delle frasi dalle pause: non è estetica.
+e) Volume solo con guadagno costante: filtri ammessi SOLO `highpass=f=80` e `volume`. Niente compressore, limiter, loudnorm dinamico, riduttore di rumore, pitch shift. Misura con `ffmpeg -af "highpass=f=80,aresample=48000,loudnorm=I=-14:print_format=json" -f null -` e leggi `input_i` e `input_tp`. Guadagno = il minore fra (-14 - input_i) e (-1 - input_tp): di solito vince il limite di picco e il risultato è circa -16/-17 LUFS. Va bene così: mai un limiter per arrivare a -14.
+f) Uscita: `ffmpeg -i full.wav -af "highpass=f=80,aresample=48000,volume=<guadagno>dB" -ac 1 -ar 48000 -c:a aac -b:a 192k voce-GG.MM.m4a`
+g) Verifica prima di mandarla: `silencedetect=n=-60dB:d=0.5` deve trovare esattamente (frasi - 1) pause, tutte fra 0,99 e 1,00 s; `ebur128=peak=true` per LUFS e picco (mai sopra -1 dBTP); durata con `ffprobe`. Se la verifica fallisce due volte, mandi il testo con la riga `⚠️ Voce non generata: <errore esatto>` e vai avanti come prima.
+h) Salva `voce-GG.MM.m4a` nella cartella Appunti del giorno (`create_file`, `disableConversionToGoogleType` true): al secondo tempo, se il file locale non c'è più, lo riprendi da lì.
+
 ## 5. Consegna del testo
-Nessun `SendUserFile`: in questa fase non c'è nessun file da mandare. Solo il messaggio. Vale la regola di `comuni.md`: **solo materiale e azioni.** Niente lezione, niente opinione, niente articolo del Codice, niente fonti, niente segnali di rumore, niente prova di comprensione, niente stile degli effetti: sono negli appunti e nell'archivio. Struttura esatta:
+Manda `voce-GG.MM.m4a` con `SendUserFile` (status "proactive", display "attach"), poi il messaggio. Vale la regola di `comuni.md`: **solo materiale e azioni.** Niente lezione, niente opinione, niente articolo del Codice, niente fonti, niente segnali di rumore, niente prova di comprensione, niente stile degli effetti: sono negli appunti e nell'archivio. Struttura esatta:
 
 ```
 🎙️ REEL DI DOMANI — <titolo corto in italiano> (circa 68 secondi)
 
 <il TESTO DA LEGGERE, in un blocco di codice>
 
+🎙️ Voce pronta: <durata> s, <LUFS> LUFS      (oppure: ⚠️ Voce non generata: <errore esatto>)
+
 ━━━━━━━━━━━━━━━━━━
 🔴 COSA DEVI FARE
 ━━━━━━━━━━━━━━━━━━
-ORA:
-• registra il testo qui sopra con Memo Vocali (NON la nota vocale di WhatsApp: comprime
+ORA, una delle due:
+• rispondi "vai" e monto il reel con la voce sintetica che ti ho mandato
+• oppure registra il testo qui sopra con Memo Vocali (NON la nota vocale di WhatsApp: comprime
   troppo e si sente). Impostazioni > Memo Vocali > Qualità audio > Senza perdita.
 • stanza silenziosa, telefono a un palmo dalla bocca, niente auto e niente altoparlante
 • una frase alla volta, con una pausa netta di circa un secondo fra una frase e l'altra:
@@ -123,7 +145,7 @@ ORA:
 • se vuoi, allegami un PNG scontornato di <protagonista> per la copertina
 • mandami il logo <nome> (manca nel capitolo <N>)
 
-Appena ricevo la voce ti mando il reel finito, con caption e i 3 hook per i Trial Reels.
+Appena rispondi ti mando il reel finito, con caption e i 3 hook per i Trial Reels.
 DOMANI alle 20:00 lo pubblichi su Instagram e TikTok.
 ```
 
@@ -132,14 +154,15 @@ Le cinque righe sulla registrazione ci sono SEMPRE, identiche ogni giorno (GG, 2
 ## 5b. Scrivi nell'archivio
 **Solo dopo aver mandato il video finito** (punto 6.6), mai dopo il solo testo (regola di `comuni.md`: la riga si scrive quando il contenuto esiste) aggiungi la riga del reel nel foglio "Archivio Sport Management" (`{ARCHIVIO}`) come dice `comuni.md`: una chiamata `append_values` su `Contenuti!A1`, 19 colonne (A-S), **con la data di DOMANI** (è il giorno di pubblicazione) in formato AAAA-MM-GG. Nella colonna `Grafico / Format reel` scrivi il format usato (Explainer, Confronto o Storia in 3 atti) e il tipo di grafico principale, perché è da lì che domani la Ricerca capisce dove siamo nella rotazione. Nella colonna `Key terms` metti il `term` del reel. Se la chiamata non riesce, riprova una volta e aggiungi al messaggio una riga `⚠️ archivio non aggiornato`.
 
-## 6. Quando GG manda la voce: l'unico render
+## 6. Quando GG risponde: l'unico render
+Se GG manda un file audio, la voce è la sua. Se scrive "vai", "ok" o simili, la voce è `voce-GG.MM.m4a` (se non è più in locale, scaricala dalla cartella Appunti del giorno). Tutto il resto è uguale.
 0. Applica prima le correzioni di GG al reel.json (testi, numeri, grafici, ordine). Ogni numero nuovo segue la regola delle 2 fonti.
-1. Se `~/ggm` non c'è più, ricostruiscila con `prepara.py reel` (punto 4.1). Se manca anche `~/gg/reel/reel.json`, scarica `reel-GG.MM.json` dalla cartella Appunti del giorno (punto 4.6). Copia l'audio (e l'eventuale PNG scontornato e i loghi) in `~/ggm/lavoro/`, parti da `~/gg/reel/reel.json` (quello con i marker) e metti `audio` = il file di GG, i loghi e `photo` nella cover (quella nuova se l'ha mandata, altrimenti quella dell'archivio, meglio una `_cut.png`; foto normale con `"cutout": false`).
+1. Se `~/ggm` non c'è più, ricostruiscila con `prepara.py reel` (punto 4.1). Se manca anche `~/gg/reel/reel.json`, scarica `reel-GG.MM.json` dalla cartella Appunti del giorno (punto 4.6). Copia l'audio (e l'eventuale PNG scontornato e i loghi) in `~/ggm/lavoro/`, parti da `~/gg/reel/reel.json` (quello con i marker) e metti `audio` = il file di GG o `voce-GG.MM.m4a`, i loghi e `photo` nella cover (quella nuova se l'ha mandata, altrimenti quella dell'archivio, meglio una `_cut.png`; foto normale con `"cutout": false`).
 2. SOTTOTITOLI SULLA VOCE VERA: `cd ~/ggm && python3 align.py lavoro/reel.json lavoro/timeline.json`. Con librosa ed espeak-ng allinea parola per parola; **nelle attività pianificate non ci sono** (verificato il 19 nov 2026), quindi `align.py` lo dice in una riga e passa da solo a `timing.py`, che prende i tempi dalle pause della voce vera: i sottotitoli sono a tempo frase per frase, e dentro la frase le parole si accendono a tempo stimato. Va bene così, non provare a installarli. È il motivo per cui GG deve fare una piccola pausa tra una frase e l'altra.
 3. I `say` devono contenere esattamente le parole che GG ha detto: se ha cambiato qualche parola leggendo (te lo dice, o lo vedi dai tempi stampati: una frase troppo lunga o troppo corta rispetto alle altre), correggi i `say` e rilancia `align.py`.
 4. Ritmo sui tempi veri: `python3 controllo.py lavoro/reel.json --timeline lavoro/timeline.json`. Zero errori prima di andare avanti (stessa regola del punto 4.4, senza cambiare le parole: si sposta un marker o si aggiunge una voce al grafico).
 5. **CONTROLLO VISIVO PRIMA DEL RENDER (economico, un giro solo):** anteprime alla FINE di ogni capitolo (schermo più pieno), più la cover, l'outro e 3-4 istanti a metà di frasi diverse per i sottotitoli: `node render.js lavoro/reel.json lavoro/timeline.json lavoro/p --preview <istanti>`. Poi `python3 zone.py lavoro/p_*.png --out lavoro/zone.png` e guarda con Read SOLO quel foglio: le zone morte sono in rosso, niente deve toccarle; niente al centro col vuoto attorno; la parola evidenziata nei sottotitoli è quella che GG sta dicendo in quell'istante (confronta con i tempi stampati). Correggi e rifai le anteprime solo dei capitoli toccati.
-6. **Il render, una volta sola:** `node render.js lavoro/reel.json lavoro/timeline.json lavoro/reel.mp4` (circa 2 minuti per 70 secondi). Controlla 2 fotogrammi passati da `zone.py` e che l'audio sia la voce di GG. Manda `reel.mp4` con `SendUserFile` (status "proactive", display "render"), caption `Reel di domani – <titolo> (pronto)`. Se il render fallisce due volte, fermati con il messaggio di una riga.
+6. **Il render, una volta sola:** `node render.js lavoro/reel.json lavoro/timeline.json lavoro/reel.mp4` (circa 2 minuti per 70 secondi). Controlla 2 fotogrammi passati da `zone.py` e che l'audio sia quello giusto (di GG o sintetico). Manda `reel.mp4` con `SendUserFile` (status "proactive", display "render"), caption `Reel di domani – <titolo> (pronto)`. Se il render fallisce due volte, fermati con il messaggio di una riga.
 7. Il messaggio che accompagna il video finito è quello che GG userà domani per pubblicare, quindi contiene solo questo:
 ```
 🎙️ <titolo corto> — pronto (<durata> secondi)
@@ -157,6 +180,6 @@ Le cinque righe sulla registrazione ci sono SEMPRE, identiche ogni giorno (GG, 2
 DOMANI alle 20:00: pubblica questo reel su Instagram e TikTok con la caption qui sopra.
 Per i Trial Reels usa un hook diverso per ogni prova.
 ```
-Poi scrivi la riga nell'archivio (punto 5b). Se GG non manda la voce in giornata, la riga non si scrive.
+Poi scrivi la riga nell'archivio (punto 5b). Se GG non risponde in giornata, o il render non riesce, la riga non si scrive.
 
 **Se GG scrive che il reel non l'ha pubblicato:** `no` nella colonna Q (`Pubblicato`) della sua riga con `update_values`, e una riga di risposta. Vuoto = pubblicato (GG, 19 nov 2026).

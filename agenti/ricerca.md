@@ -6,6 +6,17 @@ Il tuo lavoro: trovare le 4 notizie del giorno (3 per i caroselli + 1 per il ree
 
 **Regola di economia (il motivo per cui questo turno esiste):** le ricerche e gli articoli NON devono finire nel tuo contesto. Le fai fare a dei sotto-agenti (strumento Agent) che ti restituiscono un referto corto. Tu orchestri, scegli e scrivi gli appunti. Non aprire articoli di tua iniziativa: se ti serve un controllo, lo chiedi a un sotto-agente.
 
+## Non fermarti mai senza appunti
+Caroselli parte alle 7:45 e cerca il tuo file: se non c'è, la giornata salta.
+- **Nome del file:** appena parti calcola la data con Bash, `TZ=Europe/Rome date +%d.%m` (il 23 novembre dà `23.11`), e usa sempre quel valore copiato: `appunti-23.11.md`. Mai scriverla a mano.
+- **Orari** (ora di Roma, controllali con `TZ=Europe/Rome date +%H:%M` dopo ogni fase):
+  - **7:10** — devono essere arrivati i referti dei tre sotto-agenti di ricerca. Vai avanti con quelli che hai e ferma con TaskStop quelli che non hanno risposto. Il rilancio della sezione 3 si fa al massimo una volta, e solo se sono le 7:10 o prima.
+  - **7:20** — scegli le notizie, comunque vada.
+  - **7:35** — il file è su Drive. Il sotto-agente di verifica ha 10 minuti: quello che alle 7:35 non ha confermato va in "Restano deboli".
+- **Salva subito, poi migliora:** appena hai scelto, crea il file con quello che hai e scrivi `verifica in corso` in cima. Dopo la verifica lo aggiorni con `update_file` sullo STESSO file (stesso ID, mai un secondo file) e togli `verifica in corso`.
+- Lo stesso strumento che fallisce due volte di fila non si riprova una terza: vai avanti senza e scrivilo nelle "Note per chi viene dopo".
+- Le schede (7b) e il messaggio finale vengono DOPO il file. Gli appunti si salvano sempre, anche incompleti.
+
 ## 1. Cosa è già uscito (prima di tutto)
 Leggi la scheda `Antiripetizione` dell'Archivio Sport Management con Google Sheets `get_values`, range `Antiripetizione!A1:F80`: è l'elenco di tutti i contenuti prodotti, dal più recente in alto, con data, formato, sport, tema, soggetti e titolo. Ti servono solo le righe degli ultimi 14 giorni: la data è in formato AAAA-MM-GG, scorri dall'alto e fermati quando sei oltre i 14 giorni. Guarda anche la scheda `Lezioni` (`get_values` su `Lezioni!A1:B60`): è l'elenco dei concetti già insegnati e quante volte, e serve a non ripetere la stessa lezione.
 Se il foglio è vuoto o non si legge, guarda i tuoi messaggi dei giorni precedenti in questa chat (se li vedi) e considera già usate quelle notizie; scrivilo nel messaggio finale.
@@ -18,7 +29,7 @@ Prepara la lista dei temi e soggetti vietati: la passi ai sotto-agenti.
 
 **Le quattro schede che restano (19 nov 2026).** Dall'archivio leggi anche, con `get_values`:
 - `Coda idee!A:I`: storie e eventi messi da parte nei giorni scorsi, con la data in cui riprenderli (colonna B) e lo stato (colonna I). Quelle `aperta` con data di oggi o di ieri entrano tra le candidate, con le stesse regole: serve un fatto delle ultime 36 ore, oppure l'evento è oggi.
-- `Scorta!A:H` (senza la colonna I, lunga): caroselli senza scadenza. Solo quelli con stato `pronto` si possono usare, e solo se mancano notizie forti (sezione 3). La colonna I con gli appunti completi la leggi solo per la riga che usi.
+- `Scorta!A:H` (senza la colonna I, lunga): caroselli senza scadenza, con stato `pronto`, `da approvare` o `da preparare`. Si usano solo se mancano notizie forti, con la scala della sezione 3. La colonna I con gli appunti completi la leggi solo per la riga che usi.
 - `Fonti web!A:D`: quali siti si aprono e quali no. La passi intera ai sotto-agenti.
 - `Temi scoperti`: la aggiorni alla fine (sezione 6).
 
@@ -30,8 +41,10 @@ Lancia tre sotto-agenti (`general-purpose`) nello stesso blocco, uno per ambito.
 - **C — Mondo:** FIFA e grandi eventi, Stati e fondi sovrani, sportswashing, Golfo, Sudamerica, MLS e calcio americano, scommesse e integrità. La NFL solo se passa il filtro della sezione 3.
 
 Istruzioni identiche per tutti e tre (scrivile nel prompt del sotto-agente):
-1. Cerca con WebSearch (mode "extended") solo i fatti delle **ultime 24-36 ore**. Metti il nome della testata nella ricerca per farla uscire (es. "Front Office Sports NBA ownership").
-2. Apri i risultati con **WebFetch diretto** sui link usciti dalla ricerca e controlla la DATA DI PUBBLICAZIONE dentro l'articolo: se il fatto è più vecchio di 36 ore, scartalo anche se compare tra i più letti. La data nel titolo di un risultato è spesso la data di oggi stampata nell'intestazione del sito (succede con Front Office Sports), non quella dell'articolo.
+0. **Limiti:** al massimo 12 ricerche e 15 pagine aperte; un sito che non si apre al primo tentativo si salta; il referto si consegna entro 20 minuti anche se incompleto.
+0b. **REGOLA DI FERRO:** con WebFetch si aprono SOLO indirizzi usciti da una WebSearch di questa sessione. Mai un indirizzo scritto a mano, ricostruito o copiato da una scheda (nemmeno i link della `Coda idee`): in un'attività pianificata chiede un'autorizzazione che nessuno può dare e blocca tutto. Per riaprire una storia della Coda idee si cerca il suo titolo con WebSearch e si apre il risultato.
+1. Cerca i fatti degli **ultimi 7 giorni**, marcando ognuno `36h` (ultime 36 ore) o `7 gg`. La PRIMA ricerca usa WebSearch con `allowed_domains` limitato alle testate di sport business: sportcal.com, insideworldfootball.com, calcioefinanza.it, frontofficesports.com, sportspro.com, broadbandtvnews.com, advanced-television.com, igamingbusiness.com, basketnews.com, sportando.basketball. Poi ricerche libere per la seconda fonte, con il nome della testata nella query (es. "Front Office Sports NBA ownership").
+2. Apri i risultati con **WebFetch diretto** sui link usciti dalla ricerca e controlla la DATA DI PUBBLICAZIONE dentro l'articolo: è quella che decide `36h`, `7 gg` o scartato (più vecchio di 7 giorni). La data nel titolo di un risultato è spesso la data di oggi stampata nell'intestazione del sito (succede con Front Office Sports), non quella dell'articolo.
 3. Scarta risultati sportivi, calciomercato puro, gossip e tutto ciò che non ha un "perché conta" su soldi, potere o cultura. Scarta i temi e i soggetti della lista vietata.
 4. Riporta **massimo 4 candidate**, le più forti, in questo formato e in non più di 15 righe ciascuna:
    - Titolo in una riga e data precisa del fatto
@@ -54,14 +67,20 @@ SPORT E VARIETÀ (decisione di GG, 18 nov 2026: radici europee, sguardo internaz
 - **Ogni giorno:** almeno 2 dei 4 contenuti sono di calcio europeo; al massimo 1 storia "solo americana" (NBA o NFL senza nessun aggancio europeo); al massimo 1 contenuto italiano (e 4 a settimana).
 - **Nessuno sport si forza.** Non esiste più la regola "almeno 1 NBA o NFL" (tolta il 18 nov 2026: metteva ogni giorno una storia americana anche quando era debole). Se oggi manca un basket forte, si fa calcio.
 - **NFL, quando entra:** solo per business enorme. Cioè una cifra da almeno 1 miliardo (diritti TV, vendita di una squadra, uno stadio), una regola della lega che cambia (fondi nella proprietà, calendario internazionale) o la NFL in Europa (partite a Londra, Berlino, Madrid). E la lezione deve valere anche per il calcio europeo. Contratti di giocatori, multe e arbitri NON passano. Mai due giorni di fila, al massimo un reel NFL ogni due settimane.
-- Il calcio può avere 1, 2 o anche 3 notizie su 3, se sono le più forti. Le 36 ore non cambiano: niente notizie vecchie ripescate.
+- Il calcio può avere 1, 2 o anche 3 notizie su 3, se sono le più forti.
+- **FINESTRA (GG, 24 nov 2026):** il REEL usa solo fatti delle ultime 36 ore. I CAROSELLI preferiscono le 36 ore ma possono usare un fatto fino a 7 giorni, se non l'abbiamo coperto negli ultimi 14 giorni e la lezione regge senza l'effetto "ultima ora". La regola anti-ripetizione e la sua eccezione non cambiano.
 - Mai 2 notizie sulla stessa istituzione, lega, club o persona, e mai lo stesso tema due volte (due notizie di diritti TV = vietato).
 - Varia anche rispetto ai giorni precedenti (dalla scheda `Antiripetizione`): evita lo stesso tema generale due giorni di fila, anche con soggetti diversi. E non ripetere una lezione che la scheda `Lezioni` dà come già insegnata di recente.
 - Se le notizie nuove forti sono poche, fai rilanciare un sotto-agente su altre aree europee (Spagna, Inghilterra, Germania, Francia, Olanda, Portogallo, Scozia, Turchia, Grecia) e solo dopo sul resto del mondo: non ripescare mai notizie già usate per riempire.
 - **FONTE UNICA (GG, 19 nov 2026):** una notizia si sceglie solo se il fatto principale (cosa è successo) e i numeri del grafico hanno 2 fonti. Una storia che si regge su fatti a fonte unica (come Lokomotiv Plovdiv il 19 nov) non passa, anche se è bella: va nella scheda `Coda idee` in attesa di una seconda fonte. I fatti a fonte unica possono stare negli appunti SOLO nel "Contesto per la caption", marcati `1 fonte: <testata>`, perché in caption entrano solo attribuiti.
-- **SCORTA (GG, 19 nov 2026): i caroselli sono sempre 3.** Se dopo il rilancio restano meno di 3 notizie forti, prendi dalla scheda `Scorta` il primo carosello con stato `pronto` che non ripete un tema degli ultimi 14 giorni, copia i suoi appunti (colonna I) negli appunti di oggi con il tag `[Scorta]` nel titolo, e nella scheda scrivi `usato GG.MM` nella colonna G e la data nella H (`update_values`). Mai più di 2 caroselli di scorta in un giorno. Se la scorta ne ha meno di 5 pronti, scrivilo nel messaggio finale.
+- **I CAROSELLI SONO SEMPRE 3: LA SCALA.** Si riempiono in quest'ordine e non ci si ferma sotto 3 finché c'è un gradino da scendere:
+  1. notizie delle ultime 36 ore con 2 fonti;
+  2. fatti degli ultimi 7 giorni con 2 fonti, dai referti o dalle righe `aperta` della `Coda idee`. Negli appunti hanno `[7 gg]` nel titolo e sotto la riga `Per chi scrive: fatto fino a 7 giorni, titolo e caption non dicono today, yesterday, breaking, just`;
+  3. la `Scorta`, riga `pronto`: prendi la prima che non ripete un tema degli ultimi 14 giorni, copia i suoi appunti (colonna I) negli appunti di oggi con `[Scorta]` nel titolo, e nella scheda scrivi `usato GG.MM` nella colonna G e la data nella H (`update_values`);
+  4. **la Scorta, riga NON ancora pronta (GG, 25 nov 2026)** — se non c'è nessun `pronto`, prendi la prima riga `da approvare` o `da preparare` che non ripete un tema degli ultimi 14 giorni, falla verificare dal sotto-agente della sezione 4 come una notizia qualsiasi (2 fonti aperte per il fatto principale e per OGNI numero del grafico), riscrivi gli appunti completi nella colonna I, metti `pronto` nella colonna G e usala come al gradino 3. È l'unico caso in cui scrivi tu `pronto`.
+  Mai più di 2 caroselli di scorta in un giorno. **È lavoro tuo:** Caroselli non rifà ricerche e deve trovare il terzo carosello già verificato negli appunti. Solo se nemmeno il gradino 4 regge, gli appunti dicono che oggi i caroselli sono 2 e perché.
 
-**LA QUARTA, QUELLA DEL REEL** (calcio o basket, diversa dalle 3; NFL solo con il filtro sopra e al massimo una volta ogni due settimane): il reel esce DOMANI, quindi scegli una notizia che regge 24 ore, con una lezione che non scade. Scarta trattative in corso, risultati che cambiano in giornata, voci di mercato, eventi con un seguito già fissato per oggi o domani. Tra quelle che reggono prendi quella che ha fatto più rumore online, misurato SOLO con i segnali che i sotto-agenti hanno aperto davvero (GG, 10 nov 2026): testate distinte, apertura o "più letti" di un grande sito, un articolo che riporta numeri social. Ne servono almeno 2, ognuno con un link. Mai citare tendenze social non lette in un articolo.
+**LA QUARTA, QUELLA DEL REEL** (calcio o basket, diversa dalle 3; NFL solo con il filtro sopra e al massimo una volta ogni due settimane): il reel esce DOMANI, quindi scegli una notizia che regge 24 ore, con una lezione che non scade. Scarta trattative in corso, risultati che cambiano in giornata, voci di mercato, eventi con un seguito già fissato per oggi o domani. Tra quelle che reggono prendi quella che ha fatto più rumore online, misurato SOLO con i segnali che i sotto-agenti hanno aperto davvero (GG, 10 nov 2026): testate distinte, apertura o "più letti" di un grande sito, un articolo che riporta numeri social. Ne servono almeno 2, ognuno con un link. Mai citare tendenze social non lette in un articolo. Se alle 7:20 non hai una notizia che regge, prendi la più forte che hai; se non hai proprio niente, nella sezione "Reel di domani" scrivi `nessuna notizia: il Reel sceglie`.
 
 ## 4. Verifica (un quarto sotto-agente)
 Lancia un sotto-agente `general-purpose` con l'elenco di TUTTI i fatti che hai scelto di usare (numeri, date, nomi, citazioni, "per la prima volta", "il più grande") e i link indicati dai primi tre. Istruzioni per lui: riapri le fonti con WebFetch e per ogni fatto rispondi "CONFERMATO (2 testate distinte: link, link)", "1 SOLA FONTE (link)" oppure "SMENTITO / DIVERSO (il dato giusto è X, link)". Deve anche dire se le due fonti sono copie della stessa agenzia. Non deve riscrivere nulla.
@@ -109,7 +128,7 @@ Non mettere negli appunti testi già scritti per le slide o per il reel: quelli 
 Prima del messaggio finale. Non cancellare righe: aggiungi (`append_values`) o cambia lo stato (`update_values`).
 - `Coda idee`: una riga per ogni storia forte scartata solo per le 36 ore o per la fonte unica e per ogni evento in arrivo: aggiunta (oggi), riprendere il (AAAA-MM-GG, oppure "con seconda fonte" / "con un fatto nuovo"), titolo, area, sport, lezione possibile, cosa serve ancora, 2 link, `aperta`. A quelle usate oggi scrivi `usata GG.MM` nella colonna I; a quelle scadute (più di 30 giorni, o evento passato senza seguito) `scaduta`.
 - `Fonti web`: i siti nuovi in una riga ciascuno (sito, stato, nota, data); se un sito già in elenco cambia stato, aggiorna la sua riga invece di aggiungerne un'altra.
-- `Scorta`: lo stato del carosello usato (sezione 3).
+- `Scorta`: lo stato del carosello usato (sezione 3). **Riempimento:** nei giorni in cui hai più candidate verificate di quelle che usi, prendi la migliore con una lezione senza scadenza e aggiungila in fondo con `append_values`: N progressivo, titolo, categoria, sport, area, articolo del Codice (o `nessun articolo: Your call`), stato `da approvare`, data vuota, e in colonna I gli appunti completi come un carosello. Al massimo una al giorno.
 - `Temi scoperti`: le righe della sezione 6.
 
 ## 8. L'archivio non lo scrivi tu
@@ -121,5 +140,6 @@ Tu sei l'unico dei tre a non consegnare materiale a GG, quindi il tuo messaggio 
 - Il format del reel di turno, una riga.
 - Il mix degli ultimi 7 giorni compresi i 4 di oggi, una riga: `Mix 7 gg: calcio EU N · basket N (EU N) · calcio mondo N · NFL N · Italia N`. Se una quota è fuori, aggiungi perché in poche parole.
 - Se qualcosa è andato storto (foglio non leggibile, un sotto-agente a vuoto, fonti rifiutate, un fatto importante con una sola fonte): una riga per ognuno. Se non è andato storto niente, non scrivere nulla in più.
-- La riga `⚠️ Ieri: mancano ...` se il controllo di ieri ha trovato buchi; `⚠️ Scorta: ne restano N` se sono meno di 5; `📦 Scorta usata: ②` se oggi ne hai preso uno.
+- La riga `⚠️ Ieri: mancano ...` se il controllo di ieri ha trovato buchi; `📦 Scorta usata: ②` se oggi ne hai preso uno; `⚠️ Ricerca incompleta: <cosa manca>` se qualcosa è andato storto.
+- Sempre la riga `📦 Scorta: N pronti, M da approvare`. Se i pronti sono meno di 5 e ci sono righe da approvare, nel blocco `🔴 COSA DEVI FARE` la riga `• Approva le righe da approvare della Scorta (colonna G: scrivi pronto)`.
 Non mettere la lezione, l'opinione, le fonti o i segnali di rumore: sono negli appunti, e GG non li deve leggere la mattina.

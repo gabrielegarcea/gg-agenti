@@ -2,11 +2,13 @@
 
 Leggi prima `agenti/comuni.md`, poi questo file. Non leggere `ricerca.md` né `reel.md`.
 
-Il tuo lavoro: dai tre caroselli degli Appunti del giorno ai PNG consegnati a GG, con caption e hook. Il reel non è tuo.
+Il tuo lavoro: dai caroselli degli Appunti del giorno (di norma 3) ai PNG consegnati a GG, con caption e hook. Il reel non è tuo.
 
 ## 0. Prendi gli appunti
-Cerca su Drive con `search_files` il file `appunti-GG.MM.md` di oggi nella cartella `{APPUNTI_DEL_GIORNO}` e leggilo con `read_file_content`. **Non rifare le ricerche:** i fatti sono già verificati con 2 fonti. Se ti serve un dato che non c'è (es. il numero di contesto per un grafico), fai cercare SOLO quel dato a un sotto-agente `general-purpose` (WebSearch + WebFetch, risposta: il dato e i 2 link) e applicagli la regola delle 2 fonti.
+Calcola la data con Bash, `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: il 23 novembre dà `23.11`), cerca su Drive con `search_files` il file `appunti-<data>.md` nella cartella `{APPUNTI_DEL_GIORNO}` e leggilo con `read_file_content`. Se con quel nome non c'è, cerca nella cartella qualsiasi file "appunti" creato oggi (`search_files` con `parentId` e `createdTime` di oggi) e usa quello. Se in cima c'è `verifica in corso`, aspetta 10 minuti e rileggilo una volta; se c'è ancora, vai avanti con quello che c'è e tratta i fatti non confermati come quelli di "Restano deboli". **Non rifare le ricerche:** i fatti sono già verificati con 2 fonti. Se ti serve un dato che non c'è (es. il numero di contesto per un grafico), fai cercare SOLO quel dato a un sotto-agente `general-purpose` (WebSearch + WebFetch, risposta: il dato e i 2 link) e applicagli la regola delle 2 fonti.
 Se il file non c'è: aspetta 10 minuti e riprova, due volte. Se dopo mezz'ora non c'è, cerca da solo le 3 notizie seguendo `ricerca.md` punti 1-4 e scrivilo nel messaggio finale: l'agente Ricerca è da controllare.
+
+**QUANTI SONO (GG, 25 nov 2026).** Di norma 3, e il terzo può essere arrivato dalla scheda `Scorta`: in quel caso è già verificato come gli altri e si lavora allo stesso modo, senza rifare niente. Se gli appunti di oggi ne portano solo 2 e spiegano perché, ne consegni 2 e lo scrivi a GG in una riga sopra il blocco azioni. **Non costruisci il terzo da solo, non ripeschi dall'archivio, non lo monti su fatti a fonte unica e non prepari tu una riga della Scorta:** preparare la Scorta è lavoro della Ricerca (vedi `ricerca.md`, sezione 3). Nel blocco delle pubblicazioni metti solo i caroselli che esistono davvero.
 
 ## 1. Testo dei caroselli
 
@@ -105,6 +107,8 @@ In inglese. Chi ha letto le slide deve uscirne sapendo qualcosa in più: non rip
 5. 📖 Key terms: esattamente 3 termini economici o di business presenti nella storia (media rights, minority stake, valuation, EBITDA, private equity, sovereign fund, soft power, naming rights, salary cap, break-even...). Per ciascuno: nome, cosa significa in una frase semplice come a un amico, e cosa vuol dire concretamente in questa notizia. Varia i termini da un giorno all'altro: è un glossario che cresce.
 6. Domanda per i commenti ("where do you stand?").
 7. Riga `Sources: outlet, outlet` e 4-6 hashtag in inglese. Se la copertina usa una foto di stadio dall'archivio, metti prima degli hashtag la riga del credito.
+
+**Caroselli `[7 gg]` (GG, 24 nov 2026):** se negli appunti il titolo ha `[7 gg]`, il fatto può avere fino a 7 giorni: titolo, slide e caption non dicono mai today, yesterday, breaking, just, this morning.
 
 **Fatti a fonte unica (GG, 19 nov 2026):** in caption possono entrare solo quelli marcati `1 fonte` negli appunti, e solo attribuiti ("according to <testata>"). Mai nell'hook.
 

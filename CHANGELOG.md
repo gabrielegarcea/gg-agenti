@@ -1,0 +1,8 @@
+# Cronologia delle decisioni (gli agenti NON leggono questo file)
+
+- **25 nov 2026** — Tutte le regole tornano nei file del repository. Erano ferme dal 20 nov: le decisioni del 23-25 nov stavano solo nei prompt delle attività pianificate o in file mai caricati.
+  - `ricerca.md`: orari 7:10 / 7:20 / 7:35 e "salva subito" (ex punto 10 del prompt); finestra di 7 giorni per i caroselli, scala dei 3 caroselli, limiti e regola di ferro dei sotto-agenti, riempimento della Scorta (ex punto 11); se non c'è nessun `pronto`, la Ricerca verifica una riga `da approvare`/`da preparare` e la mette `pronto` (decisione del 25 nov, prevale sul "non scrivi mai pronto" del 24 nov).
+  - `caroselli.md`: quanti sono (2 solo se gli appunti lo spiegano), data calcolata con Bash, `verifica in corso`, divieto di today/yesterday nei caroselli `[7 gg]`.
+  - `reel.md`: voce sintetica Piper nel primo tempo e render con "vai" (ex punti 4 e 10 del prompt); il reel si guarda, non si legge: uno schema per capitolo, testo solo per numeri ed etichette, niente reel senza numeri, `term` sempre presente.
+  - `REGOLE.md`: 36 ore per il reel, 7 giorni per i caroselli.
+  - I prompt delle attività pianificate ridotti a: clona, leggi, sicurezza, ID.
