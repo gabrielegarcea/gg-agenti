@@ -10,7 +10,7 @@ Il tuo lavoro: dalla quarta notizia degli Appunti del giorno al reel di DOMANI, 
 Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: è quella dei nomi `appunti-<data>.md`, `reel-<data>.json`, `voce-<data>.m4a`) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`). Cerca su Drive con `search_files` il file `appunti-<GG.MM>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (mai i file che iniziano con `bozza-`) e leggilo con `read_file_content`. La sua prima riga è la riga STATO.
 - **`STATO: PRONTO – <data di oggi AAAA-MM-GG>`** → leggi la sezione "Reel di domani" e lavora.
 - **`STATO: INCOMPLETO – <data di oggi> – <cosa manca>`** senza `manca il reel` → mancano solo caroselli: per te è una giornata normale.
-- **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ti fermi.
+- **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` (timeout di Bash 660000 ms, altrimenti il comando viene interrotto a 2 minuti) e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ti fermi.
 - **Data diversa da oggi**, oppure **INCOMPLETO con `manca il reel`** → ti fermi.
 
 Fermarsi qui vuol dire: niente ricerche, niente notizia scelta da te. Scrivi la riga `FERMO` nel Log (punto 7) e manda a GG solo questa riga:

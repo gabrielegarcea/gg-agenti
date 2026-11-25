@@ -7,7 +7,7 @@ Il tuo lavoro: dai 3 caroselli degli Appunti del giorno (o della Scorta, se manc
 ## 0. Prendi gli appunti e leggi la riga STATO (primo passo)
 Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: il 23 novembre dà `23.11`) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`). Cerca su Drive con `search_files` il file `appunti-<GG.MM>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (mai i file che iniziano con `bozza-`: sono la copia di lavoro della Ricerca) e leggilo con `read_file_content`. La sua prima riga è la riga STATO.
 - **`STATO: PRONTO – <data di oggi AAAA-MM-GG>`** → lavori sui 3 caroselli degli appunti.
-- **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ripiego con tutti e 3 i caroselli mancanti.
+- **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` (timeout di Bash 660000 ms, altrimenti il comando viene interrotto a 2 minuti) e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ripiego con tutti e 3 i caroselli mancanti.
 - **Data diversa da oggi** → ripiego con tutti e 3 i caroselli mancanti.
 - **`STATO: INCOMPLETO – <data di oggi> – <cosa manca>`** → lavori sui caroselli che ci sono negli appunti e fai il ripiego solo per quelli che la riga dà come mancanti (`manca carosello 3`, `mancano caroselli 2 e 3`). Se manca solo il reel, per te è una giornata normale.
 
