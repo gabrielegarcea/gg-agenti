@@ -6,8 +6,17 @@ Il tuo lavoro: dalla quarta notizia degli Appunti del giorno al reel di DOMANI, 
 1. **Primo tempo: testo e voce sintetica, niente video.** Scrivi il reel, lo controlli (marker, JSON, ritmo sulla voce guida), salvi la copia su Drive, generi la VOCE SINTETICA del testo (punto 4b) e mandi a GG il testo da leggere più il file `voce-GG.MM.m4a`. Nessun render, nessuna anteprima.
 2. **Secondo tempo: un solo render.** Quando GG risponde in questa chat: se manda un file audio, monti il reel con la SUA voce; se scrive "vai", "ok" o simili, con `voce-GG.MM.m4a`. È l'unico video della giornata.
 
-## 0. Prendi gli appunti
-Calcola la data con Bash, `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese): è quella dei nomi `appunti-<data>.md`, `reel-<data>.json`, `voce-<data>.m4a`. Cerca su Drive `appunti-<data>.md` (se ce n'è più d'uno, il più recente) nella cartella `{APPUNTI_DEL_GIORNO}` (se con quel nome non c'è, il file "appunti" creato oggi più recente che NON inizia con `bozza-`, con `search_files` su `parentId` e `createdTime`) e leggi la sezione "Reel di domani". Se lì c'è `nessuna notizia: il Reel sceglie`, scegli tu come dice il punto 3 di `ricerca.md` (36 ore, 2 fonti) e scrivilo nel messaggio. **Non rifare le ricerche:** i fatti sono verificati e il format di turno è già scelto. Se ti serve un dato che non c'è, fai cercare SOLO quel dato a un sotto-agente `general-purpose` (risposta: il dato e i 2 link). Se il file non c'è: aspetta 10 minuti e riprova due volte, poi scegli tu la notizia seguendo `ricerca.md` punto 3b e scrivilo nel messaggio finale.
+## 0. Prendi gli appunti e leggi la riga STATO (primo passo)
+Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: è quella dei nomi `appunti-<data>.md`, `reel-<data>.json`, `voce-<data>.m4a`) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`). Cerca su Drive con `search_files` il file `appunti-<GG.MM>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (mai i file che iniziano con `bozza-`) e leggilo con `read_file_content`. La sua prima riga è la riga STATO.
+- **`STATO: PRONTO – <data di oggi AAAA-MM-GG>`** → leggi la sezione "Reel di domani" e lavora.
+- **`STATO: INCOMPLETO – <data di oggi> – <cosa manca>`** senza `manca il reel` → mancano solo caroselli: per te è una giornata normale.
+- **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ti fermi.
+- **Data diversa da oggi**, oppure **INCOMPLETO con `manca il reel`** → ti fermi.
+
+Fermarsi qui vuol dire: niente ricerche, niente notizia scelta da te. Scrivi la riga `FERMO` nel Log (punto 7) e manda a GG solo questa riga:
+`⚠️ Reel: appunti <mancanti | del GG.MM | INCOMPLETO – manca il reel>, oggi niente reel di domani.`
+
+**Non rifare le ricerche:** i fatti sono verificati e il format di turno è già scelto. Se ti serve un dato che non c'è, fai cercare SOLO quel dato a un sotto-agente `general-purpose` (risposta: il dato e i 2 link).
 
 ## 1. I tre format in rotazione (GG, 10 nov 2026)
 Il format di oggi è scritto negli appunti: **non cambiarlo** se non è impossibile da applicare (in quel caso passa al successivo nella rotazione Explainer → Confronto → Storia in 3 atti e spiega perché nel messaggio finale). La rotazione serve a non far sembrare il feed sempre uguale: lo stesso format non esce mai due giorni di fila.
@@ -183,3 +192,6 @@ Per i Trial Reels usa un hook diverso per ogni prova.
 Poi scrivi la riga nell'archivio (punto 5b). Se GG non risponde in giornata, o il render non riesce, la riga non si scrive.
 
 **Se GG scrive che il reel non l'ha pubblicato:** `no` nella colonna Q (`Pubblicato`) della sua riga con `update_values`, e una riga di risposta. Vuoto = pubblicato (GG, 19 nov 2026).
+
+## 7. Riga del Log (ultima chiamata del primo tempo)
+Come dice `comuni.md`, sezione "Il Log": la scrive il primo tempo, cioè l'attività pianificata, come ultima chiamata prima del messaggio. `Reel`, esito `OK` se hai mandato testo e voce sintetica, `PARZIALE` se hai mandato il testo ma la voce non è stata generata (nota: l'errore), `FERMO` se non hai mandato il testo (nota: il motivo, per esempio `appunti INCOMPLETO – manca il reel`). Il secondo tempo (il render) non scrive nel Log: lo registra la sua riga nella scheda `Contenuti`.

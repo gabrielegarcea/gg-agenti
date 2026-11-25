@@ -7,3 +7,8 @@
   - `REGOLE.md`: 36 ore per il reel, 7 giorni per i caroselli.
   - I prompt delle attività pianificate ridotti a: clona, leggi, sicurezza, ID.
 - **25 nov 2026 (pomeriggio)** — Bug: la Ricerca "aggiornava" gli appunti con `update_file`, che su Drive cambia solo nome e proprietà. Dal 23 nov gli appunti restavano alla bozza con `verifica in corso`. Ora la Ricerca crea un file nuovo con gli appunti verificati e rinomina la bozza `bozza-appunti-<data>.md`; Caroselli e Reel prendono il file più recente che non inizia con `bozza-`.
+- **25 nov 2026 (sera)** — Passaggio di consegne sicuro e Log delle esecuzioni (GG).
+  - `ricerca.md`: la prima riga del file definitivo è `STATO: PRONTO – AAAA-MM-GG` oppure `STATO: INCOMPLETO – AAAA-MM-GG – <cosa manca>`; la bozza nasce già come `bozza-appunti-<data>.md` (tolta la rinomina); tolto `nessuna notizia: il Reel sceglie`.
+  - `caroselli.md` / `reel.md`: primo passo la riga STATO; se manca, 10 minuti di attesa e una rilettura; poi ripiego. Caroselli: Scorta `pronto` per i caroselli mancanti, fino a 3, riga `📦 Scorta` nel messaggio. Reel: si ferma solo se manca il reel (o appunti mancanti / di un altro giorno). Tolte le "ricerche da soli" e l'attesa su `verifica in corso`.
+  - `comuni.md`: sezione "Il Log" (scheda `Log` dell'archivio: Data, Agente, Ora fine, Esito OK/PARZIALE/FERMO, Nota), ultima chiamata di ogni attività pianificata; Caroselli può segnare `usato` nella Scorta.
+  - `full-time.md`, `analista.md`: riga del Log; l'Analista conta le 22 esecuzioni attese della settimana (OK / PARZIALE / FERMO / mancanti).

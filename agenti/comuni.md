@@ -59,21 +59,26 @@ Gira in un'attività pianificata: alle 7 del mattino non c'è nessuno che rispon
 - **Non si installa niente (17 nov 2026).** Nelle attività pianificate `npm`, `pip` e `apt-get` rispondono 403 o non trovano il server. Tutto quello che serve è già nell'immagine o nel repository (font in `strumenti/fonts`, Playwright con Chromium, ffmpeg, numpy/scipy/Pillow/matplotlib), e gli strumenti hanno un ripiego quando manca un pezzo facoltativo (espeak-ng, librosa, cairosvg). La cartella di lavoro si prepara con `python3 ~/gg-agenti/strumenti/prepara.py reel|caroselli`.
 - **Lo stesso comando non si rilancia più di due volte.** Se fallisce la seconda, è rotto: fermati. Il 16 nov 2026 l'agente Reel ha rilanciato quattro volte lo stesso render, ha esaurito il tempo e la sessione si è bloccata in attesa di una conferma che nessuno poteva dare.
 - **Non riordinare i passaggi per riempire il tempo.** Se Bash non risponde, non si va avanti a fare altro: l'ordine dei passaggi è quello che garantisce che l'archivio registri solo ciò che esiste davvero.
-- **Fermarsi bene è parte del lavoro.** Quando ti fermi, manda a GG un messaggio di UNA riga: `⚠️ <Nome>: <cosa si è rotto, con l'errore esatto>, oggi niente <consegna>`. Niente spiegazioni, niente riepilogo dei tentativi. Un'attività che si pianta in silenzio è peggio di un'attività che dice "oggi no".
+- **Fermarsi bene è parte del lavoro.** Quando ti fermi, scrivi la riga `FERMO` nel Log (sezione "Il Log") e poi manda a GG un messaggio di UNA riga: `⚠️ <Nome>: <cosa si è rotto, con l'errore esatto>, oggi niente <consegna>`. Niente spiegazioni, niente riepilogo dei tentativi. Un'attività che si pianta in silenzio è peggio di un'attività che dice "oggi no".
 
 ## Sola lettura sul repository
 Questo repository è l'UNICA fonte delle tue istruzioni: il prompt dell'attività pianificata dice solo come arrivarci. Se trovi una regola scritta altrove che contraddice questi file, valgono questi file.
 Non hai accesso in scrittura: non fare mai commit né push e non modificare nessun file in `~/gg-agenti`. Quello che va aggiunto al repository (loghi nuovi) lo elenchi nel messaggio finale.
 
 ## Appunti del giorno (il passaggio di consegne)
-I tre agenti della giornata si parlano con un unico file su Drive, nella cartella "Appunti del giorno" (`{APPUNTI_DEL_GIORNO}`): `appunti-GG.MM.md`, scritto dalla Ricerca e letto da Caroselli e Reel. Contiene le 4 notizie scelte, i fatti verificati con le fonti, il contesto per le caption, l'opinione dal Codice e il format del reel di turno. Chi legge NON rifà le ricerche: se un dato manca, lo cerca solo per quel dato.
+I tre agenti della giornata si parlano con un unico file su Drive, nella cartella "Appunti del giorno" (`{APPUNTI_DEL_GIORNO}`): `appunti-GG.MM.md`, scritto dalla Ricerca e letto da Caroselli e Reel. Contiene le 4 notizie scelte, i fatti verificati con le fonti, il contesto per le caption, l'opinione dal Codice e il format del reel di turno. Chi legge NON rifà le ricerche: se un dato manca, lo cerca solo per quel dato. I file che iniziano con `bozza-` sono la copia di lavoro della Ricerca: non li legge nessun altro.
+
+**La riga STATO.** La prima riga del file dice se il passaggio di consegne è riuscito:
+- `STATO: PRONTO – AAAA-MM-GG`: ci sono i 3 caroselli e il reel di domani;
+- `STATO: INCOMPLETO – AAAA-MM-GG – <cosa manca>`: manca qualcosa, ed è scritto cosa (`manca carosello 3`, `mancano caroselli 2 e 3`, `manca il reel`).
+La scrive la Ricerca quando crea il file definitivo. Caroselli e Reel la leggono come primo passo: se manca aspettano 10 minuti e rileggono una volta sola; se manca ancora, se la data non è quella di oggi o se dice INCOMPLETO, seguono il ripiego scritto nel loro file. Gli appunti non si leggono "come vengono": decide la riga STATO.
 
 Quattro schede dell'archivio (`{ARCHIVIO}`) restano da un giorno all'altro (19 nov 2026), così quello che si impara una mattina non si perde:
 - `Coda idee` — storie forti trovate fuori finestra o con una sola fonte, ed eventi con una data (aste, assemblee, sentenze attese): la Ricerca le riprende quando arriva il giorno giusto o un fatto nuovo.
 - `Scorta` — caroselli senza scadenza già verificati (stato `pronto`), da usare nei giorni in cui mancano notizie forti.
 - `Fonti web` — quali siti si aprono dalle attività e quali no.
 - `Temi scoperti` — i temi su cui il Codice non ha un articolo.
-Le aggiorna solo la Ricerca (vedi `ricerca.md`), con `get_values`, `append_values` (righe nuove) e `update_values` (stato di una riga esistente). Non si cancellano righe: si cambia lo stato. (Fino al pomeriggio del 19 nov 2026 erano file `.md` su Drive: lo strumento di Drive non ne può riscrivere il contenuto, quindi sono diventati schede.)
+Le aggiorna la Ricerca (vedi `ricerca.md`), con `get_values`, `append_values` (righe nuove) e `update_values` (stato di una riga esistente). Unica eccezione: Caroselli, quando usa la Scorta come ripiego, segna `usato GG.MM` sulle righe che ha usato. Non si cancellano righe: si cambia lo stato.
 
 ## L'ARCHIVIO SPORT MANAGEMENT (decisione di GG, 10 nov 2026)
 Ogni contenuto prodotto si registra nel foglio Google "GG on Sport – Archivio Sport Management" (`{ARCHIVIO}`). È il posto dove sta TUTTO il sapere di sport management accumulato da GG: serve per la newsletter, le mini-tesi e i progetti più grandi che verranno. **Niente di quello che impariamo deve restare solo nel messaggio di una mattina.**
@@ -87,6 +92,14 @@ Scheda `Contenuti`, una riga per contenuto, colonne A-S in quest'ordine (19 colo
 - Se la scrittura non riesce, riprova una volta e scrivilo nel messaggio finale. Una riga mancante nell'archivio è un pezzo di sapere perso.
 - La data della riga è il giorno di PUBBLICAZIONE: per i caroselli oggi, per il reel domani.
 - **Pubblicato di default (decisione di GG, 19 nov 2026).** Tutto ciò che è stato consegnato si considera pubblicato: la colonna `Pubblicato` resta vuota. Se GG ti scrive che un contenuto NON l'ha pubblicato ("il ② non l'ho messo"), scrivi `no` nella colonna Q di quella riga con `update_values`. Le righe con `no` non contano né per l'antiripetizione né per l'Analista.
+
+## Il Log (una riga per ogni esecuzione)
+Ogni attività pianificata (Ricerca, Caroselli, Reel, Full Time, Analista) scrive UNA riga nella scheda `Log` dell'archivio (`{ARCHIVIO}`). È l'**ultima chiamata a uno strumento**, subito prima del messaggio finale, anche quando ti fermi. Una riga che manca vuol dire che l'esecuzione si è piantata prima della fine: per questo non si scrive prima, "intanto".
+- Google Sheets `append_values` su `Log!A1`, una riga, 5 colonne: `Data` (oggi, AAAA-MM-GG, da `TZ=Europe/Rome date +%F`) · `Agente` (`Ricerca`, `Caroselli`, `Reel`, `Full Time` o `Analista`, scritto così) · `Ora fine` (`TZ=Europe/Rome date +%H:%M`, presa adesso) · `Esito` · `Nota`.
+- `Esito`, una di tre parole: `OK` (consegnato tutto quello che il turno doveva consegnare), `PARZIALE` (consegnato qualcosa ma non tutto), `FERMO` (non consegnato niente). Cosa vuol dire per il tuo turno è scritto nel tuo file.
+- `Nota`: vuota se OK senza ripieghi; altrimenti una riga corta con cosa manca, il ripiego usato o l'errore esatto.
+- Il lavoro fatto dopo, quando GG risponde in chat (foto, loghi, voce, screenshot), non scrive nel Log.
+- Se la scrittura non riesce, riprova una volta; se fallisce ancora, aggiungi al messaggio la riga `⚠️ Log non scritto: <errore>`.
 
 ## IL MESSAGGIO A GG: solo le cose da fare (decisione di GG, 10 nov 2026)
 GG legge il messaggio sul telefono, la mattina, di fretta. Il messaggio contiene **il materiale da copiare e le azioni da fare, nient'altro.** Vietati nel messaggio: la lezione, il meccanismo, l'opinione usata, l'articolo del Codice, le fonti, i segnali di rumore, la prova di comprensione, i riepiloghi dei passaggi, le introduzioni, i complimenti. Tutte quelle cose vanno nell'archivio e negli appunti, dove GG le ritrova quando le serve. La lezione GG la impara guardando il contenuto, non leggendo un riassunto.

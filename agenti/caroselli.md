@@ -2,13 +2,27 @@
 
 Leggi prima `agenti/comuni.md`, poi questo file. Non leggere `ricerca.md` né `reel.md`.
 
-Il tuo lavoro: dai caroselli degli Appunti del giorno (di norma 3) ai PNG consegnati a GG, con caption e hook. Il reel non è tuo.
+Il tuo lavoro: dai 3 caroselli degli Appunti del giorno (o della Scorta, se mancano) ai PNG consegnati a GG, con caption e hook. Il reel non è tuo.
 
-## 0. Prendi gli appunti
-Calcola la data con Bash, `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: il 23 novembre dà `23.11`), cerca su Drive con `search_files` il file `appunti-<data>.md` (se ce n'è più d'uno, il più recente) nella cartella `{APPUNTI_DEL_GIORNO}` e leggilo con `read_file_content`. Se con quel nome non c'è, cerca nella cartella il file "appunti" creato oggi più recente che NON inizia con `bozza-` (`search_files` con `parentId` e `createdTime` di oggi) e usa quello. Se in cima c'è `verifica in corso`, aspetta 10 minuti e rileggilo una volta; se c'è ancora, vai avanti con quello che c'è e tratta i fatti non confermati come quelli di "Restano deboli". **Non rifare le ricerche:** i fatti sono già verificati con 2 fonti. Se ti serve un dato che non c'è (es. il numero di contesto per un grafico), fai cercare SOLO quel dato a un sotto-agente `general-purpose` (WebSearch + WebFetch, risposta: il dato e i 2 link) e applicagli la regola delle 2 fonti.
-Se il file non c'è: aspetta 10 minuti e riprova, due volte. Se dopo mezz'ora non c'è, cerca da solo le 3 notizie seguendo `ricerca.md` punti 1-4 e scrivilo nel messaggio finale: l'agente Ricerca è da controllare.
+## 0. Prendi gli appunti e leggi la riga STATO (primo passo)
+Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: il 23 novembre dà `23.11`) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`). Cerca su Drive con `search_files` il file `appunti-<GG.MM>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (mai i file che iniziano con `bozza-`: sono la copia di lavoro della Ricerca) e leggilo con `read_file_content`. La sua prima riga è la riga STATO.
+- **`STATO: PRONTO – <data di oggi AAAA-MM-GG>`** → lavori sui 3 caroselli degli appunti.
+- **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ripiego con tutti e 3 i caroselli mancanti.
+- **Data diversa da oggi** → ripiego con tutti e 3 i caroselli mancanti.
+- **`STATO: INCOMPLETO – <data di oggi> – <cosa manca>`** → lavori sui caroselli che ci sono negli appunti e fai il ripiego solo per quelli che la riga dà come mancanti (`manca carosello 3`, `mancano caroselli 2 e 3`). Se manca solo il reel, per te è una giornata normale.
 
-**QUANTI SONO (GG, 25 nov 2026).** Di norma 3, e il terzo può essere arrivato dalla scheda `Scorta`: in quel caso è già verificato come gli altri e si lavora allo stesso modo, senza rifare niente. Se gli appunti di oggi ne portano solo 2 e spiegano perché, ne consegni 2 e lo scrivi a GG in una riga sopra il blocco azioni. **Non costruisci il terzo da solo, non ripeschi dall'archivio, non lo monti su fatti a fonte unica e non prepari tu una riga della Scorta:** preparare la Scorta è lavoro della Ricerca (vedi `ricerca.md`, sezione 3). Nel blocco delle pubblicazioni metti solo i caroselli che esistono davvero.
+**Non rifare le ricerche:** i fatti degli appunti sono già verificati con 2 fonti. Se ti serve un dato che non c'è (es. il numero di contesto per un grafico), fai cercare SOLO quel dato a un sotto-agente `general-purpose` (WebSearch + WebFetch, risposta: il dato e i 2 link) e applicagli la regola delle 2 fonti.
+
+## 0b. Il ripiego: la Scorta
+I caroselli mancanti si prendono dalla scheda `Scorta` dell'archivio (`{ARCHIVIO}`), e da nient'altro.
+1. Leggi `Scorta!A:H` con `get_values` e `Antiripetizione!A1:F80`.
+2. Prendi, dall'alto, le righe con stato `pronto` (colonna G) che non ripetono un tema o un soggetto principale degli ultimi 14 giorni, una per ogni carosello mancante (fino a 3). Solo `pronto`: le righe `da approvare` e `da preparare` non sono verificate e non si usano.
+3. Per ognuna leggi gli appunti completi nella colonna I (`get_values` su quella sola cella) e lavorala come un carosello degli appunti, senza rifare niente.
+4. Dopo la consegna, nella colonna G di ogni riga usata scrivi `usato GG.MM` e nella H la data AAAA-MM-GG (`update_values`).
+5. Nel messaggio a GG, sopra il blocco azioni, UNA riga: `📦 Scorta: <②③> dalla Scorta (appunti <mancanti | del GG.MM | INCOMPLETO – <cosa manca>>)`.
+Se le righe `pronto` non bastano, consegni quelli che hai e la stessa riga dice quanti mancano. Se non ce n'è nessuna e non hai caroselli dagli appunti, ti fermi come dice `comuni.md` ("Quando uno strumento si rompe"), con il messaggio `⚠️ Caroselli: appunti <...> e nessun pronto in Scorta, oggi niente caroselli`.
+
+**Non costruisci un carosello da solo:** niente ricerche di notizie nuove, niente ripescaggi dall'archivio, niente fatti a fonte unica, niente righe nuove nella Scorta. Nel blocco delle pubblicazioni metti solo i caroselli che esistono davvero, numerati ① ② ③ nell'ordine in cui escono.
 
 ## 1. Testo dei caroselli
 
@@ -124,7 +138,7 @@ Lunghezza 1.900-2.150 caratteri, mai oltre 2.200. Salva ogni caption in `~/gg/ca
 ## 4. Grafica
 a) **Prepara la cartella, senza installare niente** (l'hai già fatto all'inizio del punto 1): `python3 ~/gg-agenti/strumenti/prepara.py caroselli`. Copia `render.js`, `controllo.py`, `costruisci.py` e `logo.py` in `~/gg`, verifica font, Chromium e Python e chiude con `PRONTO` o `NON PRONTO: <cosa>`. **Non lanciare mai `npm`, `pip` o `apt-get`** (17 nov 2026: nelle attività pianificate i registri dei pacchetti rispondono 403): i font stanno in `strumenti/fonts` e Playwright è già installato. Se dice `NON PRONTO`, fermati con il messaggio di una riga riportando quella riga.
 b) (fatto da `prepara.py`)
-c) **CONTROLLO AUTOMATICO prima di renderizzare.** Prima scrivi `~/gg/numeri.txt`: copia dagli appunti, così come sono, le righe "Numeri per il grafico" dei tre caroselli e i fatti verificati con numeri che usi nelle slide (date comprese). Poi:
+c) **CONTROLLO AUTOMATICO prima di renderizzare.** Prima scrivi `~/gg/numeri.txt`: copia dagli appunti (o dalla colonna I della Scorta, per i caroselli di scorta), così come sono, le righe "Numeri per il grafico" dei tre caroselli e i fatti verificati con numeri che usi nelle slide (date comprese). Poi:
 `cd ~/gg && python3 controllo.py n1.json n2.json n3.json caption1.txt caption2.txt caption3.txt --numeri numeri.txt`
 Un numero nelle slide che non sta in `numeri.txt` è un ERRORE (19 nov 2026): o non è verificato, o è arrotondato (es. €64.8m invece di 64,832 milioni). Non aggiungere a `numeri.txt` numeri che non sono negli appunti per far passare il controllo: è esattamente l'errore che deve fermare. Lo script controlla anche le lunghezze dei testi, le slide obbligatorie, i 3 tipi di grafico diversi, i loghi dove si nominano soggetti, la coerenza tra `value` e `display`, le parole italiane rimaste e i limiti delle caption. Correggi tutto quello che segnala (`ERRORE` = da correggere sempre; `AVVISO` = guardalo e decidi) e rilancialo finché è pulito.
 d) `node render.js n1.json out1` (poi n2/out2, n3/out3). Se una riga dice "ATTENZIONE: testo troppo lungo", accorcia quel testo e rigenera.
@@ -172,7 +186,10 @@ OGGI, pubblica (ora italiana):
 - I loghi nuovi presi dagli archivi pubblici si elencano DOPO il blocco, in una riga sola: `🆕 Loghi nuovi da archiviare: <nome> (fonte)`. È l'unica cosa che può stare sotto il blocco azioni.
 
 ## 6. Scrivi nell'archivio
-Dopo la consegna, aggiungi le 3 righe dei caroselli nel foglio "Archivio Sport Management" (`{ARCHIVIO}`) come dice `comuni.md`: una sola chiamata `append_values` su `Contenuti!A1` con le 3 righe, 19 colonne (A-S) ciascuna, data di oggi in formato AAAA-MM-GG. I contenuti delle colonne li prendi dagli appunti (lezione, meccanismo, numeri, opinione, Codice, tema, soggetti, fonti) e dal tuo lavoro (titolo EN, key terms della caption, tipo di grafico). Se la chiamata non riesce, riprova una volta e aggiungi una riga al messaggio: `⚠️ archivio non aggiornato`.
+Dopo la consegna, aggiungi le 3 righe dei caroselli nel foglio "Archivio Sport Management" (`{ARCHIVIO}`) come dice `comuni.md`: una sola chiamata `append_values` su `Contenuti!A1` con le 3 righe, 19 colonne (A-S) ciascuna, data di oggi in formato AAAA-MM-GG. I contenuti delle colonne li prendi dagli appunti o dalla colonna I della Scorta (lezione, meccanismo, numeri, opinione, Codice, tema, soggetti, fonti) e dal tuo lavoro (titolo EN, key terms della caption, tipo di grafico). Se la chiamata non riesce, riprova una volta e aggiungi una riga al messaggio: `⚠️ archivio non aggiornato`.
+
+## 6b. Riga del Log (ultima chiamata)
+Come dice `comuni.md`, sezione "Il Log": `Caroselli`, esito `OK` se hai consegnato 3 caroselli (anche con la Scorta: la nota dice quali, es. `③ dalla Scorta, appunti INCOMPLETO`), `PARZIALE` se ne hai consegnati 1 o 2 (nota: quanti e perché), `FERMO` se non ne hai consegnato nessuno. Il lavoro sulle risposte di GG (sezione 7) non scrive nel Log.
 
 ## 7. Quando GG manda foto o loghi (nella tua chat)
 **Se GG scrive che un carosello non l'ha pubblicato** ("il ② non l'ho messo"): scrivi `no` nella colonna Q (`Pubblicato`) di quella riga dell'archivio con `update_values` e rispondi con una riga. Vuoto = pubblicato (GG, 19 nov 2026).

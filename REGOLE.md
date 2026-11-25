@@ -37,6 +37,8 @@ Queste regole le decide GG: gli agenti le applicano e non le modificano.
 
 ## La giornata (GG, 10 nov 2026)
 Tre turni, tre sessioni separate che si passano un file di appunti su Drive: Ricerca (6:45) → Caroselli (7:45) → Reel (8:45) (orari dal 16 nov 2026: la Ricerca impiega circa 45 minuti). Ogni turno legge `agenti/comuni.md` + il proprio file. Le ricerche e i controlli pesanti si fanno fare a dei sotto-agenti. Chi viene dopo non rifà le ricerche di chi viene prima.
+- **Riga STATO:** la prima riga degli appunti dice `PRONTO` o `INCOMPLETO – <cosa manca>`, con la data. Caroselli e Reel la leggono per prima: se manca aspettano 10 minuti e rileggono una volta; se manca ancora, è di un altro giorno o dice INCOMPLETO, Caroselli prende dalla Scorta i caroselli mancanti e Reel, se manca il reel, si ferma.
+- **Log:** ogni attività pianificata (Ricerca, Caroselli, Reel, Full Time, Analista) scrive come ultima chiamata una riga nella scheda `Log` dell'archivio (data, agente, ora fine, esito `OK`/`PARZIALE`/`FERMO`, nota). Una riga mancante vuol dire un'esecuzione piantata. La domenica l'Analista conta le esecuzioni della settimana.
 
 ## Il repository
 - In sola lettura per gli agenti: niente modifiche, niente commit, niente push. I loghi nuovi si elencano nel messaggio finale e li aggiunge GG.
