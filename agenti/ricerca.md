@@ -13,7 +13,7 @@ Caroselli parte alle 7:45 e cerca il tuo file: se non c'è, la giornata salta.
   - **7:10** — devono essere arrivati i referti dei tre sotto-agenti di ricerca. Vai avanti con quelli che hai e ferma con TaskStop quelli che non hanno risposto. Il rilancio della sezione 3 si fa al massimo una volta, e solo se sono le 7:10 o prima.
   - **7:20** — scegli le notizie, comunque vada.
   - **7:35** — il file è su Drive. Il sotto-agente di verifica ha 10 minuti: quello che alle 7:35 non ha confermato va in "Restano deboli".
-- **Salva subito, poi migliora:** appena hai scelto, crea il file con quello che hai e scrivi `verifica in corso` in cima. Dopo la verifica lo aggiorni con `update_file` sullo STESSO file (stesso ID, mai un secondo file) e togli `verifica in corso`.
+- **Salva subito, poi migliora:** appena hai scelto, crea `appunti-<data>.md` con quello che hai e `verifica in corso` in cima. Dopo la verifica: (1) crea con `create_file` un file NUOVO `appunti-<data>.md` con gli appunti verificati, senza `verifica in corso`; (2) solo se il punto 1 è riuscito, rinomina la bozza in `bozza-appunti-<data>.md` con `update_file` (campo `title`, usando l'ID della bozza). **`update_file` cambia solo nome e proprietà, mai il contenuto:** un file su Drive non si riscrive, se ne crea uno nuovo.
 - Lo stesso strumento che fallisce due volte di fila non si riprova una terza: vai avanti senza e scrivilo nelle "Note per chi viene dopo".
 - Le schede (7b) e il messaggio finale vengono DOPO il file. Gli appunti si salvano sempre, anche incompleti.
 

@@ -6,3 +6,4 @@
   - `reel.md`: voce sintetica Piper nel primo tempo e render con "vai" (ex punti 4 e 10 del prompt); il reel si guarda, non si legge: uno schema per capitolo, testo solo per numeri ed etichette, niente reel senza numeri, `term` sempre presente.
   - `REGOLE.md`: 36 ore per il reel, 7 giorni per i caroselli.
   - I prompt delle attività pianificate ridotti a: clona, leggi, sicurezza, ID.
+- **25 nov 2026 (pomeriggio)** — Bug: la Ricerca "aggiornava" gli appunti con `update_file`, che su Drive cambia solo nome e proprietà. Dal 23 nov gli appunti restavano alla bozza con `verifica in corso`. Ora la Ricerca crea un file nuovo con gli appunti verificati e rinomina la bozza `bozza-appunti-<data>.md`; Caroselli e Reel prendono il file più recente che non inizia con `bozza-`.
