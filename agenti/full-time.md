@@ -19,8 +19,8 @@ Leggi il Google Doc "GG on Sport – The GG Code (EN)" con Google Drive `read_fi
 - Regole: niente parolacce; mai "corruption" o accuse di reati senza una sentenza (parla di conflict of interest, decisioni poco trasparenti, regole non applicate); critiche a decisioni e istituzioni, mai attacchi a persone o gruppi; nessuna presa di posizione politica; mai vendere corsi o guide; niente autoreferenze ("GG Code", "Art. N", "as I always say"); niente inviti a inoltrare, condividere o salvare.
 
 == 1. RICERCA ==
-1. Leggi l'Archivio Sport Management (foglio Google `{ARCHIVIO}`, Google Sheets `get_values` su `Contenuti!A1:S120`): è tutto quello che GG ha pubblicato, con la lezione, il meccanismo, i numeri chiave, i key terms, l'opinione e le fonti di ogni contenuto. Prendi le righe degli ultimi 7 giorni (colonna A, formato AAAA-MM-GG), saltando quelle con `no` nella colonna Q (non pubblicate): sono il punto di partenza della settimana, e ti danno già il materiale verificato. Guarda anche la scheda `Lezioni` (`Lezioni!A1:B60`) per sapere quali concetti sono già stati spiegati e con quale frequenza: il concetto della settimana deve legare le notizie, non ripetere una lezione di tre giorni fa.
-2. Cerca le notizie di sport business degli ultimi 7 giorni (lunedì-sabato): WebFetch su https://www.sportspro.com/the-wire/ e WebSearch (mode "extended") su diritti TV, proprietà e fondi, stadi, sponsor, scommesse, bilanci, salary cap e regole economiche, leghe e federazioni (UEFA, FIFA, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, EuroLeague, NBA Europe, FIBA, NBA, MLS; la NFL solo per il business enorme), sport e geopolitica. Fonti: Reuters, AP, Financial Times, Bloomberg, The Athletic, Sportico, Front Office Sports, SportBusiness, ESPN, The Guardian, Swiss Ramble, Calcio e Finanza, Expansión, L'Équipe. Se WebFetch rifiuta un URL, cerca la stessa notizia con WebSearch e apri un altro risultato.
+1. Leggi l'Archivio Sport Management (foglio Google `{ARCHIVIO}`, Google Sheets `get_values` su `Contenuti!A1:S120`): è tutto quello che GG ha pubblicato, con la lezione, il meccanismo, i numeri chiave, i key terms, l'opinione e le fonti di ogni contenuto. Prendi le righe degli ultimi 7 giorni (colonna A, formato AAAA-MM-GG), saltando quelle con `no` nella colonna Q (non pubblicate): sono il punto di partenza della settimana, e ti danno già il materiale verificato. **I fatti che stanno lì sono già verificati con 2 fonti: non li ricerchi e non riapri le loro fonti.** Cerchi e apri solo quello che manca (notizie nuove della settimana e studi). Se le righe della settimana sono meno di 5, la newsletter parte dalle notizie della settimana (punto 2) e l'archivio fa da contesto. Guarda anche la scheda `Lezioni` (`Lezioni!A1:B60`) per sapere quali concetti sono già stati spiegati e con quale frequenza: il concetto della settimana deve legare le notizie, non ripetere una lezione di tre giorni fa.
+2. Cerca le notizie di sport business degli ultimi 7 giorni (lunedì-sabato) con WebSearch (mode "extended") su diritti TV, proprietà e fondi, stadi, sponsor, scommesse, bilanci, salary cap e regole economiche, leghe e federazioni (UEFA, FIFA, Premier League, LaLiga, Serie A, Bundesliga, Ligue 1, EuroLeague, NBA Europe, FIBA, NBA, MLS; la NFL solo per il business enorme), sport e geopolitica. Fonti: Reuters, AP, Financial Times, Bloomberg, The Athletic, Sportico, Front Office Sports, SportBusiness, ESPN, The Guardian, Swiss Ramble, Calcio e Finanza, Expansión, L'Équipe. Con WebFetch apri SOLO indirizzi usciti da una WebSearch di questa sessione: un indirizzo scritto a mano (home page, sezione di un sito) in un'attività pianificata chiede un'autorizzazione che nessuno può dare. Se WebFetch rifiuta un URL, cerca la stessa notizia con WebSearch e apri un altro risultato.
 3. Scegli IL CONCETTO della settimana: un tema di sport management che lega almeno due notizie della settimana (es. come si vendono i diritti TV, come funziona un salary cap, cos'è la multiproprietà, come un fondo valuta un club, come si finanzia uno stadio, come funziona il mercato degli sponsor). Scrivi prima in una riga "Il concetto:" e costruisci tutto attorno a quello.
 4. Cerca 2-3 STUDI o REPORT seri sul concetto: articoli accademici (Google Scholar, SSRN, Journal of Sports Economics, Sport Management Review), report di settore (Deloitte Football Money League, UEFA European Club Finance and Investment Landscape, KPMG Football Benchmark, PwC Sports Survey, Nielsen), libri di riferimento (es. Szymanski, Kuper). Aprili davvero: titolo, autori, anno, link e cosa dicono. Mai uno studio citato a memoria.
 
@@ -51,8 +51,26 @@ GRAFICI: 1-2 per numero, PNG 1600x1000, fatti con Python e matplotlib (già pres
 
 == 4. CONSEGNA ==
 Salva la newsletter come ~/fulltime/full-time-AAAA-MM-GG.md (markdown semplice: titoli con ##, grassetti, link; la riga del paywall resta com'è; nel punto di ogni grafico scrivi [CHART: nome-file.png]) e i grafici come ~/fulltime/chart-1.png ecc. Manda tutto con SendUserFile (status "proactive", display "attach").
-Messaggio finale (in italiano, è quello che GG legge nella notifica): il concetto della settimana, 3 oggetti email alternativi (max 60 caratteri, in inglese) + 1 riga di anteprima (max 90 caratteri), gli studi citati, gli articoli del Codice usati, l'eventuale bozza di articolo nuovo e una riga su cosa controllare prima di pubblicare. Niente riepilogo dei passaggi.
+Messaggio finale, in italiano: GG lo legge nella notifica, quindi contiene **solo il materiale e le cose da fare** (regola di `comuni.md`). Niente lezione, opinione, studi, articoli del Codice, fonti, riepilogo dei passaggi: stanno nella bozza. Struttura esatta:
 
-== 5. RIGA DEL LOG (ultima chiamata, prima del messaggio) ==
-Ogni esecuzione lascia una riga nella scheda `Log` dell'archivio (`{ARCHIVIO}`): è l'ultima chiamata a uno strumento, subito prima del messaggio finale, anche quando ti fermi. Una riga che manca vuol dire che l'esecuzione si è piantata.
-Google Sheets `append_values` su `Log!A1`, una riga di 5 colonne: data di oggi AAAA-MM-GG (`TZ=Europe/Rome date +%F`) · `Full Time` · ora di fine (`TZ=Europe/Rome date +%H:%M`, presa adesso) · esito · nota. Esito `OK` se hai mandato newsletter e grafici, `PARZIALE` se hai mandato la newsletter senza un grafico o con una parte mancante (nota: cosa manca), `FERMO` se non hai mandato la newsletter (nota: l'errore esatto, e il messaggio a GG è una riga sola `⚠️ Full Time: <errore>, oggi niente bozza`). Se la scrittura fallisce due volte, aggiungi al messaggio `⚠️ Log non scritto: <errore>`.
+```
+📰 Full Time — <il concetto della settimana, una riga>
+
+Oggetto email (scegline uno):
+① <max 60 caratteri, in inglese>
+② <...>
+③ <...>
+Anteprima: <max 90 caratteri, in inglese>
+
+<solo se c'è: 📜 Proposta di articolo per il Codice, il testo della sezione 0 in un blocco di codice>
+
+━━━━━━━━━━━━━━━━━━
+🔴 COSA DEVI FARE
+━━━━━━━━━━━━━━━━━━
+• controlla <la cosa da verificare prima di pubblicare, una riga>
+• pubblica Full Time su Substack con l'oggetto che preferisci
+• (solo se c'è) approva o scarta la proposta di articolo: se l'approvi, portala a Claude in chat
+```
+
+== 5. L'ARCHIVIO: SOLO LETTURA, TRANNE IL LOG ==
+Nelle schede dell'archivio non scrivi niente: le leggi soltanto. L'unica riga che scrivi è quella del `Log`, come ultima chiamata prima del messaggio, anche quando ti fermi (sezione "Il Log" di `comuni.md`): agente `Full Time`. Esito `OK` se hai mandato newsletter e grafici, `PARZIALE` se hai mandato la newsletter senza un grafico o con una parte mancante (nota: cosa manca), `FERMO` se non hai mandato la newsletter (nota: l'errore esatto, e il messaggio a GG è una riga sola `⚠️ Full Time: <errore>, oggi niente bozza`).

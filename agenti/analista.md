@@ -31,7 +31,7 @@ Prima di mandarlo scrivi la riga del Log (FASE 3). Poi fermati e aspetta la risp
 4. **Riempi la colonna `Numeri social` dell'archivio (decisione di GG del 10 nov 2026, fatto il 16 nov).**
    Il foglio "GG on Sport – Archivio Sport Management" (`{ARCHIVIO}`), scheda `Contenuti`, ha 19 colonne: la `Q` (`Pubblicato`) e' vuota quando il contenuto e' uscito e vale `no` quando GG non l'ha pubblicato (GG, 19 nov 2026: pubblicato di default), la `R` (`Numeri social`) **e' tua**, la `S` (`Area`: Europa / Nord America / Mondo) la scrivono Caroselli e Reel. Senza di te l'archivio sa cosa abbiamo insegnato ma non cosa ha funzionato, e con il tempo e' quello il dato che vale di piu'.
    **Effetti dei reel (GG, 18 nov 2026):** il primo mese ogni reel usa uno stile diverso (riga `Stile: ...` nella colonna `Grafico / Format reel`, scelta da `strumenti/reel/effetti/stile.py`). Ogni domenica metti in una riga i 2 stili dei reel andati meglio e i 2 andati peggio (fra i reel con almeno 48 ore). Dopo il 23 dicembre 2026 fai lo studio completo: per ogni famiglia (titoli, transizione, camera, sottotitoli, sfondo, numero, entrate) quali effetti stanno sopra e sotto la media di visualizzazioni e trattenimento, con quanti reel per effetto (sotto 3 reel non si conclude niente), e proponi a GG quali tenere.
-   - Leggi con `get_values` il range `Contenuti!A:E` (e la colonna Q) e tieni le righe degli ultimi 7 giorni (colonna A = data AAAA-MM-GG, colonna E = titolo in inglese). Salta le righe con `no` nella colonna Q: non sono uscite.
+   - **Economia:** dell'archivio leggi solo `Contenuti!A:E`, la colonna Q e le colonne che ti servono per incrociare (punto 5), e solo le righe degli ultimi 7 giorni. Leggi con `get_values` il range `Contenuti!A:E` (e la colonna Q) e tieni le righe degli ultimi 7 giorni (colonna A = data AAAA-MM-GG, colonna E = titolo in inglese). Salta le righe con `no` nella colonna Q: non sono uscite.
    - Abbina ogni riga al post corrispondente negli screenshot, per data e titolo. Il reel di una data e' uno solo; i caroselli sono tre e si riconoscono dall'orario (13:00 = `carosello 1`, 18:00 = `carosello 2`, 22:00 = `carosello 3`).
    - Scrivi nella colonna `R` di quella riga, con `update_values`, una stringa sola in questa forma: `reach 1200 · interazioni 85 · condivisioni 12 · salvataggi 9 · commenti 4`. I numeri che mancano si saltano, non si inventano.
    - **Una riga che non riesci ad abbinare la lasci vuota** e la elenchi nel messaggio finale sotto `⚠️ non abbinate`. Un numero messo sulla riga sbagliata e' peggio di una casella vuota, perche' poi ci costruiamo sopra le decisioni della domenica.
@@ -46,10 +46,17 @@ Prima di mandarlo scrivi la riga del Log (FASE 3). Poi fermati e aspetta la risp
    - I numeri della settimana (tabella breve per piattaforma, con variazione)
    - ✅ Cosa ha funzionato (2-3 punti)
    - ❌ Cosa no (2-3 punti)
-   - 🎯 3 cose da fare la prossima settimana (concrete: temi, hook, orari, formati da provare o da togliere)
-   - 1 esperimento da testare (es. hook con numero vs domanda) e come misurarlo
    - `⚠️ non abbinate: <righe dell'archivio rimaste senza numeri>`, se ce ne sono
-Niente riepilogo dei passaggi. Non toccare mai gli account: GG pubblica a mano.
+   - in fondo il blocco fisso di `comuni.md`, con le cose da decidere e da fare:
+```
+━━━━━━━━━━━━━━━━━━
+🔴 COSA DEVI FARE
+━━━━━━━━━━━━━━━━━━
+QUESTA SETTIMANA:
+• <3 cose concrete: temi, hook, orari, formati da provare o da togliere, una riga ciascuna>
+• Esperimento: <cosa provare (es. hook con numero vs domanda) e come lo misuro>
+```
+Il messaggio contiene solo questo: niente riepilogo dei passaggi, niente spiegazioni oltre a una riga per punto. Nella FASE 1 il messaggio è solo la richiesta degli screenshot. Non toccare mai gli account: GG pubblica a mano.
 
 == FASE 3 — RIGA DEL LOG (attività pianificata) ==
-L'attività della domenica lascia una riga nella scheda `Log` dell'archivio (`{ARCHIVIO}`): è l'ultima chiamata a uno strumento, subito prima del messaggio (quello della FASE 0 o della FASE 1). Una riga che manca vuol dire che l'esecuzione si è piantata. Google Sheets `append_values` su `Log!A1`, una riga di 5 colonne: data di oggi AAAA-MM-GG (`TZ=Europe/Rome date +%F`) · `Analista` · ora di fine (`TZ=Europe/Rome date +%H:%M`, presa adesso) · esito · nota. Esito `OK` se il messaggio parte normalmente, `FERMO` se non riesci a leggere l'archivio (nota: l'errore esatto; il messaggio diventa una riga sola `⚠️ Analista: <errore>`). La FASE 2, quando arrivano gli screenshot, non scrive nel Log. Se la scrittura fallisce due volte, aggiungi al messaggio `⚠️ Log non scritto: <errore>`.
+L'attività della domenica lascia una riga nella scheda `Log` dell'archivio, come ultima chiamata prima del messaggio (quello della FASE 0 o della FASE 1), come dice la sezione "Il Log" di `comuni.md`: agente `Analista`. Esito `OK` se il messaggio parte normalmente, `FERMO` se non riesci a leggere l'archivio (nota: l'errore esatto; il messaggio diventa una riga sola `⚠️ Analista: <errore>`). La FASE 2, quando arrivano gli screenshot, non scrive nel Log.
