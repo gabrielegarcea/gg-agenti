@@ -4,15 +4,15 @@ Leggi prima `agenti/comuni.md`, poi questo file. Non leggere `caroselli.md` né 
 
 Il tuo lavoro: trovare le 4 notizie del giorno (3 per i caroselli + 1 per il reel), verificarle, raccogliere il contesto e **lasciare tutto scritto** negli Appunti del giorno. Non scrivi contenuti, non fai grafica, non monti niente.
 
-**Regola di economia (il motivo per cui questo turno esiste):** le ricerche e gli articoli NON devono finire nel tuo contesto. Le fai fare a dei sotto-agenti (strumento Agent) che ti restituiscono un referto corto. Tu orchestri, scegli e scrivi gli appunti. Non aprire articoli di tua iniziativa: se ti serve un controllo, lo chiedi a un sotto-agente.
+**Regola di economia (il motivo per cui questo turno esiste):** le ricerche e gli articoli NON devono finire nel tuo contesto. Le fai fare a dei sotto-agenti su Sonnet (`comuni.md`, sezione "Sotto-agenti") che ti restituiscono un referto corto con fatti e link. Tu orchestri, verifichi le 2 fonti sui referti, scegli e scrivi gli appunti. Non aprire articoli di tua iniziativa: se ti serve un controllo, lo chiedi a un sotto-agente.
 
 ## Non fermarti mai senza appunti
 Caroselli parte alle 7:45 e legge la prima riga del tuo file: se manca o non dice `PRONTO` con la data di oggi, passa al ripiego.
 - **Date:** appena parti calcola con Bash `TZ=Europe/Rome date +%d.%m` (il 23 novembre dà `23.11`, serve per i nomi dei file) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`, serve per la riga STATO e per il Log). Usa sempre i valori copiati, mai scritti a mano.
 - **Orari** (ora di Roma, controllali con `TZ=Europe/Rome date +%H:%M` dopo ogni fase):
-  - **7:10** — devono essere arrivati i referti dei tre sotto-agenti di ricerca. Vai avanti con quelli che hai e ferma con TaskStop quelli che non hanno risposto. Il rilancio della sezione 3 si fa al massimo una volta, e solo se sono le 7:10 o prima.
+  - **7:10** — devono essere arrivati i referti dei tre sotto-agenti di ricerca. Vai avanti con quelli che hai e ferma con TaskStop quelli che non hanno risposto. Dopo le 7:10 non si lancia più nessun sotto-agente di ricerca: né il rilancio su Opus di un referto fallito o inutilizzabile, né il rilancio su altre aree della sezione 3 (ognuno al massimo una volta).
   - **7:20** — scegli le notizie, comunque vada.
-  - **7:35** — il file è su Drive. Il sotto-agente di verifica ha 10 minuti: quello che alle 7:35 non ha confermato va in "Restano deboli".
+  - **7:35** — il file è su Drive. Il sotto-agente di verifica ha 10 minuti, rilancio su Opus compreso: un fatto che alle 7:35 non ha 2 fonti nel referto va in "Restano deboli".
 - **Salva subito, poi migliora:** appena hai scelto, crea la bozza `bozza-appunti-<data>.md` con quello che hai: è la tua copia di sicurezza, Caroselli e Reel non la leggono. Dopo la verifica crea il file definitivo `appunti-<data>.md` (sezione 7), che è l'unico che leggono. Un file su Drive non si riscrive (`update_file` cambia solo nome e proprietà, mai il contenuto): per questo il definitivo si crea una volta sola, quando il contenuto è finito, con la riga STATO già in cima.
 - Lo stesso strumento che fallisce due volte di fila non si riprova una terza: vai avanti senza e scrivilo nelle "Note per chi viene dopo".
 - Alle 7:35 il file definitivo deve esistere, anche incompleto: in quel caso la riga STATO dice `INCOMPLETO` e cosa manca. Le schede (7b), il Log e il messaggio finale vengono DOPO il file.
@@ -34,7 +34,7 @@ Prepara la lista dei temi e soggetti vietati: la passi ai sotto-agenti.
 - `Temi scoperti`: la aggiorni alla fine (sezione 6).
 
 ## 2. Tre sotto-agenti di ricerca (in parallelo, una sola chiamata)
-Lancia tre sotto-agenti (`general-purpose`) nello stesso blocco, uno per ambito. A ognuno passi: la lista dei temi/soggetti vietati, la data di oggi, la scheda `Fonti web` (quali siti si aprono e quali no), le idee in coda del suo ambito, e il referto che devi ricevere.
+Lancia tre sotto-agenti nello stesso blocco, uno per ambito, su Sonnet come dice `comuni.md`. A ognuno passi: la lista dei temi/soggetti vietati, la data di oggi, la scheda `Fonti web` (quali siti si aprono e quali no), le idee in coda del suo ambito, e il referto che devi ricevere.
 
 - **A — Calcio europeo:** diritti TV, proprietà e fondi nei club (compresi i proprietari americani e del Golfo), stadi, sponsor, bilanci, governance (UEFA, Unione europea e Corte di giustizia, Premier League, LaLiga, Bundesliga, Ligue 1, Serie A, Eredivisie, Liga Portugal, Scozia), cultura e identità dei tifosi.
 - **B — Basket:** EuroLeague, NBA Europe, FIBA, campionati europei (ACB, LBA, BBL, Grecia, Turchia), e il business della NBA (proprietà, diritti TV, arene, salary cap, espansione). Fonti utili da provare: Eurohoops, Basketnews, Sportando.
@@ -49,11 +49,11 @@ Istruzioni identiche per tutti e tre (scrivile nel prompt del sotto-agente):
 4. Riporta **massimo 4 candidate**, le più forti, in questo formato e in non più di 15 righe ciascuna:
    - Titolo in una riga e data precisa del fatto
    - Lezione di sport management che si potrebbe insegnare (una riga)
-   - I fatti e i numeri utili, **ognuno con i 2 link che lo confermano** (testate distinte; due copie della stessa agenzia contano come una)
+   - I fatti e i numeri utili, ognuno con il valore esatto e, per ogni articolo in cui l'hai letto, testata, data di pubblicazione, link e agenzia se il pezzo è ripreso da un'agenzia. Cerca 2 testate distinte per ogni fatto, ma non giudicare tu se il fatto è confermato
    - Contesto per la caption: precedenti, un caso simile in un'altra lega o paese, cifre di confronto, chi ci guadagna e chi ci perde, cosa succede dopo
    - Segnali di rumore online trovati, con link: quante testate distinte ne parlano, se è in apertura o tra i più letti di un grande sito, se un articolo aperto riporta numeri di visualizzazioni o polemiche sui social
    - Sport (calcio / basket / NFL) e area (Europa / Nord America / Mondo)
-5. Non scrivere contenuti, non proporre opinioni, non inventare numeri: se un dato ha una sola fonte, scrivi "1 fonte" accanto e non arrotondare.
+5. Non scrivere contenuti, non proporre opinioni, non inventare numeri, non arrotondare. Se per un dato hai trovato un solo articolo, scrivi "1 articolo" accanto.
 6. In fondo, una riga: i siti che si sono aperti e quelli che hanno rifiutato (servono per aggiornare la scheda `Fonti web`). E, se le trovi, le storie forti ma fuori dalle 36 ore o con un evento in arrivo (con la data e 2 link): vanno nella scheda `Coda idee`.
 
 ## 3. Scelta delle 4 notizie
@@ -77,14 +77,14 @@ SPORT E VARIETÀ (decisione di GG, 18 nov 2026: radici europee, sguardo internaz
   1. notizie delle ultime 36 ore con 2 fonti;
   2. fatti degli ultimi 7 giorni con 2 fonti, dai referti o dalle righe `aperta` della `Coda idee`. Negli appunti hanno `[7 gg]` nel titolo e sotto la riga `Per chi scrive: fatto fino a 7 giorni, titolo e caption non dicono today, yesterday, breaking, just`;
   3. la `Scorta`, riga `pronto`: prendi la prima che non ripete un tema degli ultimi 14 giorni, copia i suoi appunti (colonna I) negli appunti di oggi con `[Scorta]` nel titolo, e nella scheda scrivi `usato GG.MM` nella colonna G e la data nella H (`update_values`);
-  4. **la Scorta, riga NON ancora pronta (GG, 25 nov 2026)** — se non c'è nessun `pronto`, prendi la prima riga `da approvare` o `da preparare` che non ripete un tema degli ultimi 14 giorni, falla verificare dal sotto-agente della sezione 4 come una notizia qualsiasi (2 fonti aperte per il fatto principale e per OGNI numero del grafico), riscrivi gli appunti completi nella colonna I, metti `pronto` nella colonna G e usala come al gradino 3. È l'unico caso in cui scrivi tu `pronto`.
+  4. **la Scorta, riga NON ancora pronta (GG, 25 nov 2026)** — se non c'è nessun `pronto`, prendi la prima riga `da approvare` o `da preparare` che non ripete un tema degli ultimi 14 giorni, verificala con la sezione 4 come una notizia qualsiasi (2 fonti per il fatto principale e per OGNI numero del grafico), riscrivi gli appunti completi nella colonna I, metti `pronto` nella colonna G e usala come al gradino 3. È l'unico caso in cui scrivi tu `pronto`.
   Mai più di 2 caroselli di scorta in un giorno. **È lavoro tuo:** Caroselli non rifà ricerche e deve trovare il terzo carosello già verificato negli appunti. Solo se nemmeno il gradino 4 regge, il carosello manca: la riga STATO lo dice (sezione 7) e Caroselli fa il suo ripiego.
 
 **LA QUARTA, QUELLA DEL REEL** (calcio o basket, diversa dalle 3; NFL solo con il filtro sopra e al massimo una volta ogni due settimane): il reel esce DOMANI, quindi scegli una notizia che regge 24 ore, con una lezione che non scade. Scarta trattative in corso, risultati che cambiano in giornata, voci di mercato, eventi con un seguito già fissato per oggi o domani. Tra quelle che reggono prendi quella che ha fatto più rumore online, misurato SOLO con i segnali che i sotto-agenti hanno aperto davvero (GG, 10 nov 2026): testate distinte, apertura o "più letti" di un grande sito, un articolo che riporta numeri social. Ne servono almeno 2, ognuno con un link. Mai citare tendenze social non lette in un articolo. Se alle 7:20 non hai una notizia che regge, prendi la più forte che hai; se non hai proprio niente, il reel manca: niente sezione "Reel di domani" e la riga STATO lo dice (sezione 7).
 
-## 4. Verifica (un quarto sotto-agente)
-Lancia un sotto-agente `general-purpose` con l'elenco di TUTTI i fatti che hai scelto di usare (numeri, date, nomi, citazioni, "per la prima volta", "il più grande") e i link indicati dai primi tre. Istruzioni per lui: riapri le fonti con WebFetch e per ogni fatto rispondi "CONFERMATO (2 testate distinte: link, link)", "1 SOLA FONTE (link)" oppure "SMENTITO / DIVERSO (il dato giusto è X, link)". Deve anche dire se le due fonti sono copie della stessa agenzia. Non deve riscrivere nulla.
-Ogni fatto che non torna CONFERMATO lo togli dagli appunti o lo riscrivi senza il dato, e lo annoti nella sezione "Restano deboli".
+## 4. Verifica (la fai tu, con un quarto sotto-agente che rilegge)
+Lancia un sotto-agente su Sonnet con l'elenco di TUTTI i fatti che hai scelto di usare (numeri, date, nomi, citazioni, "per la prima volta", "il più grande") e i link indicati dai primi tre. Istruzioni per lui: riapri ogni link con WebFetch (solo link usciti da una WebSearch: per gli altri cerca il titolo e apri il risultato) e per ogni fatto riporta, articolo per articolo, cosa c'è scritto: valore esatto, testata, data di pubblicazione, link, agenzia se il pezzo è ripreso da un'agenzia, oppure "non c'è" / "pagina non aperta". Niente giudizi, niente riscritture.
+Sul referto decidi tu, fatto per fatto, con le regole del Fact-check di `comuni.md`: **confermato** se 2 testate distinte riportano lo stesso valore e non sono la stessa agenzia; **a fonte unica** se c'è un solo articolo, o due copie della stessa agenzia; **diverso** se le fonti non coincidono (vale il valore con 2 fonti, se c'è). Ogni fatto non confermato lo togli dagli appunti o lo riscrivi senza il dato, e lo annoti nella sezione "Restano deboli".
 
 ## 5. Format del reel di oggi (rotazione)
 Guarda nella scheda `Antiripetizione` (colonna `Formato` e, nella scheda `Contenuti`, la colonna `Grafico / Format reel`) quale format è stato usato negli ultimi due giorni e scegli il successivo nella rotazione **Explainer → Confronto → Storia in 3 atti → Explainer...** (i tre format sono descritti in `agenti/reel.md`). Se la notizia del reel non si presta al format di turno (es. "Confronto" senza due soggetti confrontabili con dati verificati), passa al successivo e scrivi negli appunti perché. Scrivi negli appunti il format scelto: l'agente Reel non lo decide.
@@ -150,7 +150,7 @@ Tu sei l'unico dei tre a non consegnare materiale a GG, quindi il tuo messaggio 
 - Le 4 notizie scelte: solo il titolo, una riga ciascuna, con il formato a cui sono destinate.
 - Il format del reel di turno, una riga.
 - Il mix degli ultimi 7 giorni compresi i 4 di oggi, una riga: `Mix 7 gg: calcio EU N · basket N (EU N) · calcio mondo N · NFL N · Italia N`. Se una quota è fuori, aggiungi perché in poche parole.
-- Se qualcosa è andato storto (foglio non leggibile, un sotto-agente a vuoto, fonti rifiutate, un fatto importante con una sola fonte): una riga per ognuno. Se non è andato storto niente, non scrivere nulla in più.
+- Se qualcosa è andato storto (foglio non leggibile, un sotto-agente a vuoto anche dopo il rilancio su Opus, fonti rifiutate, un fatto importante con una sola fonte): una riga per ognuno. I rilanci su Opus riusciti vanno solo nel Log. Se non è andato storto niente, non scrivere nulla in più.
 - La riga `⚠️ Ieri: mancano ...` se il controllo di ieri ha trovato buchi; `📦 Scorta usata: ②` se oggi ne hai preso uno; `⚠️ Appunti INCOMPLETO: <cosa manca>` se la riga STATO non dice PRONTO.
 - Sempre la riga `📦 Scorta: N pronti, M da approvare`. Se i pronti sono meno di 5 e ci sono righe da approvare, nel blocco `🔴 COSA DEVI FARE` la riga `• Approva le righe da approvare della Scorta (colonna G: scrivi pronto)`.
 Non mettere la lezione, l'opinione, le fonti o i segnali di rumore: sono negli appunti, e GG non li deve leggere la mattina.

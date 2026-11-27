@@ -11,7 +11,7 @@ Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: il 
 - **Data diversa da oggi** → ripiego con tutti e 3 i caroselli mancanti.
 - **`STATO: INCOMPLETO – <data di oggi> – <cosa manca>`** → lavori sui caroselli che ci sono negli appunti e fai il ripiego solo per quelli che la riga dà come mancanti (`manca carosello 3`, `mancano caroselli 2 e 3`). Se manca solo il reel, per te è una giornata normale.
 
-**Non rifare le ricerche:** i fatti degli appunti sono già verificati con 2 fonti. Se ti serve un dato che non c'è (es. il numero di contesto per un grafico), fai cercare SOLO quel dato a un sotto-agente `general-purpose` (WebSearch + WebFetch, risposta: il dato e i 2 link) e applicagli la regola delle 2 fonti.
+**Non rifare le ricerche:** i fatti degli appunti sono già verificati con 2 fonti. Se ti serve un dato che non c'è (es. il numero di contesto per un grafico), fai cercare SOLO quel dato a un sotto-agente (`comuni.md`, sezione "Sotto-agenti") e sul suo referto applichi tu la regola delle 2 fonti.
 
 ## 0b. Il ripiego: la Scorta
 I caroselli mancanti si prendono dalla scheda `Scorta` dell'archivio (`{ARCHIVIO}`), e da nient'altro.

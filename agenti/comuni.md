@@ -44,8 +44,16 @@ Ogni numero, data, nome e citazione deve essere confermato da almeno 2 fonti APE
 
 ## Come si aprono le pagine
 Usa **WebFetch direttamente** sui link usciti da una WebSearch (verificato il 10 nov 2026: il sotto-agente "web-fetch" non esiste, dà "Agent type not found"). Gli indirizzi scritti a mano (home page, sezioni) vengono rifiutati: prima WebSearch, poi apri i link dei risultati. Se un link viene rifiutato non insistere e non riprovare lo stesso indirizzo: cerca la stessa notizia e apri un altro risultato.
-- **Quali siti si aprono e quali no: è scritto nella scheda `Fonti web` dell'archivio**, ed è aggiornato ogni mattina dalla Ricerca con quello che ha scoperto (19 nov 2026: prima l'elenco stava qui ed era fermo al 10 novembre). Chi passa il lavoro a un sotto-agente gli passa anche quell'elenco.
+- **Quali siti si aprono e quali no: è scritto nella scheda `Fonti web` dell'archivio**, ed è aggiornato ogni mattina dalla Ricerca con quello che ha scoperto.
 - Scarta aggregatori e siti che riscrivono articoli altrui (pulse.bot, siti su workers.dev): numeri spesso sbagliati, non contano come fonte.
+
+## Sotto-agenti: cercano e leggono su Sonnet, tu scegli e verifichi su Opus
+Tu (l'agente principale, su Opus) scegli, verifichi e scrivi. Il lavoro di cercare e leggere articoli lo passi a dei sotto-agenti, che costano meno e tengono gli articoli fuori dal tuo contesto.
+- **Ogni sotto-agente parte su Sonnet:** strumento Agent con `subagent_type: "general-purpose"` e `model: "sonnet"`. Sempre, in ogni turno, anche per cercare un solo dato.
+- Nel prompt del sotto-agente metti: cosa cercare, la data di oggi, la scheda `Fonti web` (quali siti si aprono e quali no), la regola di "Come si aprono le pagine" (WebFetch solo su link usciti da una WebSearch) e il formato del referto.
+- **Il referto è corto e contiene solo fatti e link:** per ogni fatto, il valore esatto come è scritto nell'articolo (niente arrotondamenti), e per ogni articolo in cui l'ha letto la testata, la data di pubblicazione, il link e se il pezzo è ripreso da un'agenzia (AP, Reuters, AFP, ANSA, PA...). Niente giudizi ("confermato", "affidabile"), niente opinioni, niente testi già scritti.
+- **La verifica delle 2 fonti la fai tu**, sul referto: decidi tu se un fatto è confermato, a fonte unica o diverso fra le fonti, e se due articoli sono copie della stessa agenzia (regole del Fact-check). Non apri gli articoli tu: se un fatto non è chiaro, fai riaprire quella fonte a un sotto-agente.
+- **Rilancio su Opus, una volta sola.** Se un sotto-agente Sonnet fallisce (errore, nessuna risposta) o restituisce un referto inutilizzabile (vuoto, fatti senza link, testata o data, formato diverso da quello chiesto), rilanci lo stesso compito una sola volta con `model: "opus"`, rispettando gli orari del tuo file. Se fallisce anche quello, vai avanti senza e lo scrivi come ripiego. Ogni rilancio va nella `Nota` della tua riga del Log.
 
 ## Loghi (obbligatori) e foto
 - LOGHI: sempre con `python3 ~/gg-agenti/strumenti/logo.py "Nome" ~/gg/foto/nome_logo.png`. Cerca prima nell'archivio di GG (`~/gg-agenti/loghi`), poi negli archivi pubblici. Per club e leghe aggiungi sempre `--tipo club` o `--tipo lega`, così non prende un canale TV con il nome di una città. Leggi la riga stampata: "OK" = buono; "ATTENZIONE" = guardalo e se non è il marchio giusto cancellalo e mettilo nei Loghi mancanti; "NON TROVATO" = Loghi mancanti. Se il nome è ambiguo: `logo.py --cerca "Nome"`, poi `--file "<archivio>: <percorso>" out.png`. Guarda sempre il logo con Read prima di usarlo. NON cercare i loghi su Drive (il connettore non salva i file piccoli).
@@ -97,7 +105,7 @@ Scheda `Contenuti`, una riga per contenuto, colonne A-S in quest'ordine (19 colo
 Ogni attività pianificata (Ricerca, Caroselli, Reel, Full Time, Analista) scrive UNA riga nella scheda `Log` dell'archivio (`{ARCHIVIO}`). È l'**ultima chiamata a uno strumento**, subito prima del messaggio finale, anche quando ti fermi. Una riga che manca vuol dire che l'esecuzione si è piantata prima della fine: per questo non si scrive prima, "intanto".
 - Google Sheets `append_values` su `Log!A1`, una riga, 5 colonne: `Data` (oggi, AAAA-MM-GG, da `TZ=Europe/Rome date +%F`) · `Agente` (`Ricerca`, `Caroselli`, `Reel`, `Full Time` o `Analista`, scritto così) · `Ora fine` (`TZ=Europe/Rome date +%H:%M`, presa adesso) · `Esito` · `Nota`.
 - `Esito`, una di tre parole: `OK` (consegnato tutto quello che il turno doveva consegnare), `PARZIALE` (consegnato qualcosa ma non tutto), `FERMO` (non consegnato niente). Cosa vuol dire per il tuo turno è scritto nel tuo file.
-- `Nota`: vuota se OK senza ripieghi; altrimenti una riga corta con cosa manca, il ripiego usato o l'errore esatto.
+- `Nota`: vuota se OK senza ripieghi; altrimenti una riga corta con cosa manca, il ripiego usato o l'errore esatto. Ogni sotto-agente rilanciato su Opus è un ripiego e si scrive così: `rilancio Opus: <compito> (<fallito | referto inutilizzabile>)`, seguito da `→ ok` o `→ fallito`. Un rilancio riuscito non cambia l'esito.
 - Il lavoro fatto dopo, quando GG risponde in chat (foto, loghi, voce, screenshot), non scrive nel Log.
 - Se la scrittura non riesce, riprova una volta; se fallisce ancora, aggiungi al messaggio la riga `⚠️ Log non scritto: <errore>`.
 

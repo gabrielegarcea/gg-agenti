@@ -16,7 +16,7 @@ Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: è 
 Fermarsi qui vuol dire: niente ricerche, niente notizia scelta da te. Scrivi la riga `FERMO` nel Log (punto 7) e manda a GG solo questa riga:
 `⚠️ Reel: appunti <mancanti | del GG.MM | INCOMPLETO – manca il reel>, oggi niente reel di domani.`
 
-**Non rifare le ricerche:** i fatti sono verificati e il format di turno è già scelto. Se ti serve un dato che non c'è, fai cercare SOLO quel dato a un sotto-agente `general-purpose` (risposta: il dato e i 2 link).
+**Non rifare le ricerche:** i fatti sono verificati e il format di turno è già scelto. Se ti serve un dato che non c'è, fai cercare SOLO quel dato a un sotto-agente (`comuni.md`, sezione "Sotto-agenti") e sul suo referto applichi tu la regola delle 2 fonti.
 
 ## 1. I tre format in rotazione (GG, 10 nov 2026)
 Il format di oggi è scritto negli appunti: **non cambiarlo** se non è impossibile da applicare (in quel caso passa al successivo nella rotazione Explainer → Confronto → Storia in 3 atti e spiega perché nel messaggio finale). La rotazione serve a non far sembrare il feed sempre uguale: lo stesso format non esce mai due giorni di fila.
