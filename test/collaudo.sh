@@ -57,6 +57,9 @@ for i in $(seq 1 "$N"); do
   [ "$slide" -gt 0 ] && [ "$png" -eq "$slide" ] || ko "render n$i: $png PNG per $slide slide"
 done
 
+passo "grafici.py: una slide per ogni tipo di grafico e schema"
+esegui python3 "$T/grafici.py"
+
 # ------------------------------------------------------------------ reel
 passo "prepara.py reel"
 esegui python3 "$REPO/strumenti/prepara.py" reel
