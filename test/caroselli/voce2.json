@@ -1,0 +1,41 @@
+{
+  "rubrica": "Explained",
+  "tag": "Power",
+  "titolo": "How *City and Girona* played the same Champions League",
+  "sottotitolo": "UEFA allows one owner per competition. The fix was a blind trust, not a sale",
+  "soggetti": ["Manchester City|club", "Girona|club", "UEFA|lega", "Crystal Palace|club"],
+  "fonti": "UEFA, ESPN, Sky Sports, CBS Sports",
+  "successo": [
+    "City Football Group bought 44.3% of Girona in August 2017",
+    "In 2024 both clubs qualified for the Champions League",
+    "UEFA let them play with Girona's shares in a blind trust",
+    "In 2025 Crystal Palace was moved down to the Conference League"
+  ],
+  "funziona": [
+    {"tipo": "flow", "steps": [
+      {"head": "Buy across leagues", "text": "One group owns clubs in different leagues"},
+      {"head": "Paths cross", "text": "Two of its clubs qualify for the same UEFA competition", "soggetto": "UEFA"},
+      {"head": "Separate or drop", "text": "Blind trust and no transfers, or one club drops"},
+      {"head": "Rank decides", "text": "If nothing changes, the club placed higher at home keeps its place"}
+    ], "highlight": 2}
+  ],
+  "grafico": {
+    "tipo": "donut",
+    "titolo": "City's slice of *Girona*",
+    "value": 44.3,
+    "display": "44.3%",
+    "label": "of Girona bought by *City Football Group*",
+    "lettura": "Pere Guardiola's group held an equal 44.3% stake"
+  },
+  "extra": [
+    {"tipo": "timeline", "titolo": "From one deal to a *rulebook*", "lettura": "The UEFA rule only bites when two clubs meet",
+     "events": [
+       {"date": "Aug 2017", "text": "CFG buys 44.3% of Girona", "soggetto": "Girona"},
+       {"date": "Nov 2019", "text": "Silver Lake values CFG at $4.8bn"},
+       {"date": "5 Jul 2024", "text": "UEFA approves a blind trust for Girona", "soggetto": "UEFA"},
+       {"date": "11 Jul 2025", "text": "Palace moved to the Conference League", "soggetto": "Crystal Palace"}
+     ], "highlight": 2}
+  ],
+  "la_mia": {"titolo": "Separate the clubs, don't break them up", "testo": "Multi-club ownership saves small clubs more often than it empties them. Girona reached the Champions League. Rules should separate management, not force sales.", "articolo": "Art. 2"},
+  "domanda": "Should UEFA force *a sale?*"
+}

@@ -1,0 +1,40 @@
+{
+  "rubrica": "Explained",
+  "tag": "Culture",
+  "titolo": "Ajax brings back an *old* shirt sponsor",
+  "sottotitolo": "ABN AMRO returns to the front of the shirt from July 2027, nearly two decades after it left",
+  "soggetti": ["Ajax|club", "ABN AMRO|marchio", "Ziggo|marchio", "Eredivisie|lega"],
+  "fonti": "Voetbal International, Voetbalzone, NL Times/ANP (25/11/2026)",
+  "successo": [
+    "Ajax named ABN AMRO its new main shirt sponsor",
+    "The deal runs from 1 July 2027 to 2031/2032",
+    "The bank already sponsored Ajax from 1991 to 2008",
+    "Ziggo leaves after 12.5 years on the shirt"
+  ],
+  "funziona": [
+    {"tipo": "flow", "steps": [
+      {"head": "The sponsor says no", "text": "Ziggo tells the club early it will not renew", "soggetto": "Ziggo"},
+      {"head": "The club moves early", "text": "Talks open about 18 months before the shirt goes blank"},
+      {"head": "One package, many teams", "text": "Men, women and Jong Ajax are sold together"},
+      {"head": "History becomes value", "text": "A former partner brings back trust, not only money", "soggetto": "ABN AMRO"}
+    ], "highlight": 3}
+  ],
+  "grafico": {
+    "tipo": "timeline",
+    "titolo": "Who wore the *Ajax* shirt",
+    "lettura": "Front of shirt deals are sold years before they start",
+    "events": [
+      {"date": "1991", "text": "ABN AMRO becomes main sponsor", "soggetto": "ABN AMRO"},
+      {"date": "2008", "text": "ABN AMRO leaves the shirt"},
+      {"date": "2014", "text": "Ziggo arrives for 12.5 years", "soggetto": "Ziggo"},
+      {"date": "Jul 2027", "text": "ABN AMRO returns until 2031/2032", "soggetto": "ABN AMRO"}
+    ],
+    "highlight": 3
+  },
+  "aperta": {
+    "titolo": "Two ways to read it",
+    "a": {"name": "Ajax", "label": "says", "text": "The bank is a historic partner coming home, a definitive return to the shirt", "soggetto": "Ajax"},
+    "b": {"name": "Critics", "label": "ask", "text": "Was the choice about history, or simply about who offered the most money?"}
+  },
+  "domanda": "Historic partner or *highest bidder?*"
+}

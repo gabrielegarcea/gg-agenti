@@ -13,8 +13,9 @@ Istruzioni e strumenti degli agenti automatici di GG on Sport (@ggonsport).
   - `mini-tesi.md` — approfondimenti, in chat
 - `strumenti/` — script per caroselli (`prepara.py reel|caroselli` prepara la cartella di lavoro senza installare niente e copia anche `costruisci.py` e `logo.py`; i font sono in `strumenti/fonts`, licenza OFL; lo schema del reel.json è in `strumenti/reel/SCHEMA.md`), loghi, sottotitoli e reel, più `controllo.py` (controllo automatico dei JSON prima del render; con `--timeline` misura i buchi sullo schermo del reel; test in `test_controllo.py`, si lanciano con `python3 strumenti/test_controllo.py`) e `reel/zone.py` (zone morte di Instagram disegnate sulle anteprime)
 - `loghi/` — archivio loghi
+- `test/` — 2 caroselli e 1 reel veri, con `collaudo.sh` che li fa passare per tutta la catena (vedi `test/README.md`)
 
-Gli agenti clonano questo repository e lo usano in sola lettura.
+Gli agenti clonano il ramo **`stabile`** e lo usano in sola lettura. `stabile` lo aggiorna solo il workflow `.github/workflows/collaudo.yml`: a ogni push su `main` fa girare `test/collaudo.sh` e, se passa, porta `stabile` su quel commit. Un push che rompe qualcosa resta su `main` e non arriva agli agenti.
 
 **Identità dei contenuti (18 nov 2026):** radici europee, sguardo internazionale. Calcio europeo al centro, poi il basket (europeo e NBA); la NFL solo per le storie di business enormi. Le regole sono in `REGOLE.md`, le quote per sport e area in `agenti/ricerca.md` (sezione 3).
 

@@ -1,0 +1,67 @@
+# GG on Sport — collaudo a ogni push e ramo "stabile".
+#
+# Le attivita' pianificate clonano il ramo "stabile", non main. Questo workflow fa girare
+# test/collaudo.sh (costruisci.py, controllo.py, test_controllo.py, render.js dei caroselli,
+# controllo --timeline e render del reel sugli esempi di test/) e, solo se tutto passa su main,
+# sposta "stabile" sullo stesso commit di main. Se qualcosa fallisce, "stabile" resta dov'era
+# e la mattina dopo gli agenti lavorano sull'ultima versione collaudata.
+#
+# I rami "prova-*" fanno solo il collaudo: servono a provare una modifica senza toccare stabile.
+
+name: Collaudo e stabile
+
+on:
+  push:
+    branches: [main, "prova-*"]
+  workflow_dispatch:
+
+# Un collaudo alla volta per ramo: su main gli spostamenti di "stabile" restano in ordine.
+concurrency:
+  group: collaudo-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collaudo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Installa Python, Playwright con Chromium, ffmpeg
+        run: |
+          python -m pip install --quiet numpy scipy pillow
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg librsvg2-bin
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw"
+          npm init -y >/dev/null
+          npm install --silent playwright@1.63.0
+          npx playwright install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright" >> "$GITHUB_ENV"
+
+      - name: Collaudo sugli esempi di test/
+        run: bash test/collaudo.sh
+
+  stabile:
+    needs: collaudo
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sposta stabile sul commit collaudato
+        run: |
+          # Solo avanti (fast-forward): se stabile non e' un antenato di questo commit,
+          # GitHub rifiuta il push e il passo fallisce invece di riscrivere la storia.
+          git push origin "${GITHUB_SHA}:refs/heads/stabile"
+          echo "stabile -> ${GITHUB_SHA}"

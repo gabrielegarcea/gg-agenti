@@ -1,0 +1,362 @@
+{
+ "lang": "en",
+ "audio": "voce-guida.wav",
+ "style": {
+  "titles": "rise",
+  "transition": "dots",
+  "camera": "parallax",
+  "kar": "drop",
+  "bg": "ascii",
+  "bgOpts": {
+   "o": 0.5
+  }
+ },
+ "cover": {
+  "title": [
+   "FIFA hacked.",
+   "*Through people.*"
+  ],
+  "sub": "The weak spot was not a computer",
+  "photo": "../../gg/foto/home_of_fifa.jpg",
+  "cutout": false,
+  "anim": "kerning-snap",
+  "say": "FIFA got hacked by people pretending to be its own staff"
+ },
+ "chapters": [
+  {
+   "title": "What happened.",
+   "sub": "What FIFA confirmed",
+   "steps": [
+    {
+     "say": "{c1s1_1} FIFA confirmed a criminal {c1s1_2} attack on personal and business data",
+     "els": [
+      {
+       "type": "photo",
+       "src": "../../gg/foto/home_of_fifa.jpg",
+       "h": 340
+      },
+      {
+       "type": "fact-table",
+       "title": "FIFA confirmed",
+       "items": [
+        {
+         "k": "What",
+         "v": "Criminal cyberattack",
+         "at": "c1s1_1"
+        },
+        {
+         "k": "Taken",
+         "v": "Personal + business data",
+         "at": "c1s1_2"
+        }
+       ],
+       "hi": 0
+      }
+     ]
+    },
+    {
+     "say": "{c1s2_1} Police are {c1s2_2} now involved",
+     "els": [
+      {
+       "type": "text",
+       "lines": [
+        "Police *involved*"
+       ],
+       "anim": "echo",
+       "at": [
+        "c1s2_1"
+       ]
+      },
+      {
+       "type": "logos",
+       "logos": [
+        "../../gg/foto/fifa_logo.png"
+       ],
+       "enter": "boil",
+       "at": [
+        "c1s2_2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Why it matters.",
+   "sub": "Whose data it is",
+   "steps": [
+    {
+     "say": "{c2s1_1} FIFA {c2s1_2} governs 211 {c2s1_3} national associations",
+     "els": [
+      {
+       "type": "text",
+       "lines": [
+        "*211*",
+        "member associations"
+       ],
+       "anim": "echo",
+       "at": [
+        "c2s1_1",
+        "c2s1_2"
+       ]
+      },
+      {
+       "type": "logos",
+       "logos": [
+        "../../gg/foto/fifa_logo.png"
+       ],
+       "enter": "boil",
+       "at": [
+        "c2s1_3"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "{c2s2_1} The hackers claim {c2s2_2} identity papers and money {c2s2_3} records of top officials",
+     "els": [
+      {
+       "type": "orbit",
+       "center": "FIFA files",
+       "items": [
+        {
+         "label": "Identity papers",
+         "at": "c2s2_1"
+        },
+        {
+         "label": "Money records",
+         "at": "c2s2_2"
+        },
+        {
+         "label": "Top officials",
+         "at": "c2s2_3"
+        }
+       ],
+       "highlight": 2,
+       "caption": "Claimed by the hackers"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "How they got in.",
+   "sub": "Reported by ESPN and The Athletic",
+   "steps": [
+    {
+     "say": "{c3s1_1} Reports say they posed {c3s1_2} as FIFA staff then {c3s1_3} walked in and took files",
+     "els": [
+      {
+       "type": "steps",
+       "items": [
+        {
+         "title": "Pose as staff",
+         "detail": "Pretend to be FIFA people",
+         "at": "c3s1_1"
+        },
+        {
+         "title": "Get let in",
+         "detail": "No system broken",
+         "at": "c3s1_2"
+        },
+        {
+         "title": "Take the files",
+         "detail": "Personal and business data",
+         "at": "c3s1_3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "This is called social engineering",
+     "els": [
+      {
+       "type": "term",
+       "term": "Social engineering",
+       "def": "Tricking *people* into opening the door instead of breaking the *lock*."
+      }
+     ]
+    },
+    {
+     "say": "{c3s3_1} Like a thief in a fake uniform",
+     "els": [
+      {
+       "type": "text",
+       "lines": [
+        "Fake uniform. *Real keys.*"
+       ],
+       "anim": "echo",
+       "at": [
+        "c3s3_1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "The numbers.",
+   "sub": "One source to Reuters vs the hackers' claim",
+   "steps": [
+    {
+     "say": "{c4s1_1} A source told {c4s1_2} Reuters under 0.1% of {c4s1_3} FIFA data was hit",
+     "els": [
+      {
+       "type": "cards",
+       "items": [
+        {
+         "label": "Who says it",
+         "value": "Source to Reuters",
+         "color": "white",
+         "at": "c4s1_1"
+        },
+        {
+         "label": "FIFA data hit",
+         "value": "<0.1%",
+         "color": "orange",
+         "at": "c4s1_2"
+        }
+       ]
+      },
+      {
+       "type": "logos",
+       "logos": [
+        "../../gg/foto/fifa_logo.png"
+       ],
+       "enter": "boil",
+       "at": [
+        "c4s1_3"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "{c4s2_1} Under one file in every thousand",
+     "els": [
+      {
+       "type": "text",
+       "lines": [
+        "Under *1 in 1,000*"
+       ],
+       "anim": "echo",
+       "at": [
+        "c4s2_1"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The hackers claim over 12GB",
+     "els": [
+      {
+       "type": "bignum",
+       "to": 12,
+       "suffix": "GB+",
+       "label": "*claimed* by the hackers",
+       "anim": "odometer"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Who wins, who loses.",
+   "sub": "So far",
+   "steps": [
+    {
+     "say": "{c5s1_1} The hackers get {c5s1_2} files and headlines {c5s1_3} while the people {c5s1_4} inside lose their privacy",
+     "els": [
+      {
+       "type": "ledger",
+       "wins": [
+        {
+         "text": "Hackers: the *files*",
+         "at": "c5s1_1"
+        },
+        {
+         "text": "Hackers: the *headlines*",
+         "at": "c5s1_2"
+        }
+       ],
+       "loses": [
+        {
+         "text": "Staff and officials: *privacy*",
+         "at": "c5s1_3"
+        },
+        {
+         "text": "FIFA: *control of its data*",
+         "at": "c5s1_4"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Your call.",
+   "sub": "Two versions of the same attack",
+   "steps": [
+    {
+     "say": "{c6s1_1} FIFA says {c6s1_2} limited data but {c6s1_3} hackers claim 12GB",
+     "els": [
+      {
+       "type": "stamp-list",
+       "items": [
+        {
+         "k": "FIFA",
+         "text": "A *limited* set of data",
+         "at": "c6s1_1"
+        },
+        {
+         "k": "Hackers",
+         "text": "Over *12GB* on officials",
+         "tone": "hi",
+         "at": "c6s1_2"
+        }
+       ]
+      },
+      {
+       "type": "logos",
+       "logos": [
+        "../../gg/foto/fifa_logo.png"
+       ],
+       "enter": "boil",
+       "at": [
+        "c6s1_3"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "{c6s2_1} FIFA has not named the victims",
+     "els": [
+      {
+       "type": "text",
+       "lines": [
+        "Victims? *Not named*"
+       ],
+       "anim": "echo",
+       "at": [
+        "c6s2_1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "outro": {
+  "title": [
+   "Name the",
+   "victims?"
+  ],
+  "options": [
+   "Yes, always",
+   "No",
+   "Only to them"
+  ],
+  "say": "Should sports bodies have to say whose data was stolen"
+ }
+}
