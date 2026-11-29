@@ -8,12 +8,12 @@ Il tuo lavoro: dalla quarta notizia degli Appunti del giorno al reel di DOMANI, 
 
 ## 0. Prendi gli appunti e leggi la riga STATO (primo passo)
 Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: è quella dei nomi `appunti-<data>.md`, `reel-<data>.json`, `voce-<data>.m4a`) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`). Cerca su Drive con `search_files` il file `appunti-<GG.MM>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (mai i file che iniziano con `bozza-`) e leggilo con `read_file_content`. La sua prima riga è la riga STATO.
-- **`STATO: PRONTO – <data di oggi AAAA-MM-GG>`** → leggi la sezione "Reel di domani" e lavora.
+- **`STATO: PRONTO – <data di oggi AAAA-MM-GG>`** → leggi la sezione "Reel di domani" e lavora su quella. La storia l'ha scelta la Ricerca con la sua scala (36 ore, poi fino a 7 giorni, poi la `Scorta reel`): tu la esegui così com'è, senza cercarne un'altra. Se il titolo porta `[7 gg]`, testo, sottotitoli e caption non dicono today, yesterday, breaking, just. Se porta `[Scorta reel]`, il reel non ha scadenza: niente riferimenti a "this week" o a date recenti che non siano nei fatti. La riga della `Scorta reel` l'ha già segnata la Ricerca: tu non la tocchi.
 - **`STATO: INCOMPLETO – <data di oggi> – <cosa manca>`** senza `manca il reel` → mancano solo caroselli: per te è una giornata normale.
 - **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` (timeout di Bash 660000 ms, altrimenti il comando viene interrotto a 2 minuti) e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ti fermi.
 - **Data diversa da oggi**, oppure **INCOMPLETO con `manca il reel`** → ti fermi.
 
-Fermarsi qui vuol dire: niente ricerche, niente notizia scelta da te. Scrivi la riga `FERMO` nel Log (punto 7) e manda a GG solo questa riga:
+`manca il reel` vuol dire che la Ricerca ha esaurito tutta la scala, `Scorta reel` compresa: non c'è un altro ripiego. Fermarsi qui vuol dire: niente ricerche, niente notizia scelta da te, niente righe prese dalla `Scorta reel` da solo. Scrivi la riga `FERMO` nel Log (punto 7) e manda a GG solo questa riga:
 `⚠️ Reel: appunti <mancanti | del GG.MM | INCOMPLETO – manca il reel>, oggi niente reel di domani.`
 
 **Non rifare le ricerche:** i fatti sono verificati e il format di turno è già scelto. Se ti serve un dato che non c'è, fai cercare SOLO quel dato a un sotto-agente (`comuni.md`, sezione "Sotto-agenti") e sul suo referto applichi tu la regola delle 2 fonti.
@@ -21,25 +21,25 @@ Fermarsi qui vuol dire: niente ricerche, niente notizia scelta da te. Scrivi la 
 ## 1. I tre format in rotazione (GG, 10 nov 2026)
 Il format di oggi è scritto negli appunti: **non cambiarlo** se non è impossibile da applicare (in quel caso passa al successivo nella rotazione Explainer → Confronto → Storia in 3 atti e spiega perché nel messaggio finale). La rotazione serve a non far sembrare il feed sempre uguale: lo stesso format non esce mai due giorni di fila.
 
-In **tutti e tre** valgono gli elementi fissi decisi da GG: un elemento `term` (il concetto che il reel insegna, mai nel primo secondo, dentro il capitolo dove la voce lo spiega) e un capitolo `Who wins, who loses.` con l'elemento `ledger`, subito prima del capitolo `My take.`. Chi vince e chi perde sono fatti verificati, non opinioni.
+In **tutti e tre** valgono gli elementi fissi decisi da GG: un elemento `term` (il concetto che il reel insegna, mai nel primo secondo, dentro il capitolo dove la voce lo spiega) e un capitolo `Who wins, who loses.` con l'elemento `ledger`, subito prima del capitolo finale (`My take.` oppure `Your call.`, qui sotto). Chi vince e chi perde sono fatti verificati, non opinioni.
 
-**`My take.` solo da un articolo del Codice (GG, 19 nov 2026).** Se negli appunti c'è `nessun articolo → Your call`, il capitolo si chiama `Your call.`: le due posizioni vere, una frase ciascuna, attribuite a chi le sostiene ("LaLiga says...", "Real Madrid argues..."), con un elemento `text` a due righe; nessuna opinione di GG. Il sondaggio dell'outro chiede da che parte sta lo spettatore.
+**`My take.` solo da un articolo del Codice (GG, 19 nov 2026).** Se negli appunti c'è `nessun articolo → Your call`, il capitolo si chiama `Your call.`: le due posizioni vere, una frase ciascuna, attribuite a chi le sostiene ("LaLiga says...", "Real Madrid argues..."), con un elemento `text` a due righe; nessuna opinione di GG. Il sondaggio dell'outro chiede da che parte sta lo spettatore. `controllo.py` accetta l'uno o l'altro, mai tutti e due: scegli quello che dicono gli appunti.
 
 ### Format A — Explainer (quello di sempre, più stretto)
 Quando: la notizia ha un meccanismo da spiegare e 2-4 numeri buoni.
-Capitoli: cosa è successo (una frase) → perché ti riguarda → il meccanismo spiegato semplice (qui il `term`) → i numeri → `Who wins, who loses.` → `My take.` → outro.
+Capitoli: cosa è successo (una frase) → perché ti riguarda → il meccanismo spiegato semplice (qui il `term`) → i numeri → `Who wins, who loses.` → `My take.` o `Your call.` → outro.
 Target: **55-75 secondi**. Non è un limite: se la notizia ha davvero bisogno di più, prendilo. Ma ogni frase deve guadagnarsi il posto, e una frase che ripete un'altra si taglia. Il collaudo del 10 nov ha prodotto 82 secondi con frasi tutte della stessa lunghezza: alterna frasi corte e lunghe, così la voce non diventa piatta.
 Grafico: quello che si costruisce meglio davanti agli occhi (`donut`, `split`, `bars`, `line`).
 
 ### Format B — Confronto (due cose a specchio)
 Quando: ci sono due soggetti confrontabili con dati verificati dello stesso livello (due club, due leghe, due stadi, due contratti, prima/dopo di una stessa cosa). Se i due soggetti non sono dello stesso livello, questo format non si usa.
-Capitoli: l'hook è la domanda del confronto ("One of these two clubs makes twice the money. Guess which.") → i due soggetti presentati in una frase ciascuno → il confronto con `h2h` (le barre che crescono dal centro, una voce alla volta, ognuna con il suo marker sulla voce) → **la sorpresa**: il numero che non ti aspetti, e perché → il meccanismo che spiega la differenza (qui il `term`) → `Who wins, who loses.` → `My take.` → outro.
+Capitoli: l'hook è la domanda del confronto ("One of these two clubs makes twice the money. Guess which.") → i due soggetti presentati in una frase ciascuno → il confronto con `h2h` (le barre che crescono dal centro, una voce alla volta, ognuna con il suo marker sulla voce) → **la sorpresa**: il numero che non ti aspetti, e perché → il meccanismo che spiega la differenza (qui il `term`) → `Who wins, who loses.` → `My take.` o `Your call.` → outro.
 Target: 50-70 secondi. L'h2h è il protagonista: non metterci un secondo grafico dello stesso tipo.
 Regola: il confronto deve avere un verdetto. Se alla fine non si capisce quale dei due sta meglio e perché, il reel è venuto male.
 
 ### Format C — Storia in 3 atti
 Quando: c'è una persona o un club al centro, con un problema e una svolta (un proprietario che vende, un dirigente che cambia regola, un club che risale, un giocatore dentro uno scandalo).
-Capitoli: hook sulla persona e sul conflitto → **Atto 1, il problema**: chi è e cosa non andava (una `timeline` o un `text`) → **Atto 2, la mossa**: cosa ha fatto, e qui il meccanismo con il `term` → **Atto 3, il risultato**: il numero che chiude la storia (`bignum` con `punch`, o `donut`) → `Who wins, who loses.` → `My take.` → outro.
+Capitoli: hook sulla persona e sul conflitto → **Atto 1, il problema**: chi è e cosa non andava (una `timeline` o un `text`) → **Atto 2, la mossa**: cosa ha fatto, e qui il meccanismo con il `term` → **Atto 3, il risultato**: il numero che chiude la storia (`bignum` con `punch`, o `donut`) → `Who wins, who loses.` → `My take.` o `Your call.` → outro.
 Target: 60-85 secondi (è il format che può permettersi di essere il più lungo, perché la storia tira).
 Regola: una persona sola al centro. Se nella storia ci sono tre protagonisti, scegline uno e gli altri diventano contesto.
 

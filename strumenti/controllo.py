@@ -498,11 +498,19 @@ def controlla_reel(path, d):
         err(nome, "manca l'elemento 'ledger': obbligatorio in ogni reel")
     if not any("who wins" in t for t in titoli):
         err(nome, "manca il capitolo 'Who wins, who loses.'")
-    if not any("my take" in t for t in titoli):
-        err(nome, "manca il capitolo 'My take.'")
-    elif "my take" not in titoli[-1] and not any(
-            "my take" in t for t in titoli[-2:]):
-        avv(nome, "'My take.' dovrebbe essere l'ultimo capitolo prima dell'outro")
+    # Capitolo finale: "My take." se un articolo del Codice copre il tema, altrimenti
+    # "Your call." (le due posizioni, nessuna opinione di GG). Uno dei due, mai entrambi.
+    finali = [i for i, t in enumerate(titoli) if "my take" in t or "your call" in t]
+    ha_my = any("my take" in t for t in titoli)
+    ha_your = any("your call" in t for t in titoli)
+    if not finali:
+        err(nome, "manca il capitolo finale: 'My take.' (opinione da un articolo del Codice) "
+            "oppure 'Your call.' (negli appunti: nessun articolo → Your call)")
+    elif ha_my and ha_your:
+        err(nome, "ci sono sia 'My take.' sia 'Your call.': ne va uno solo, quello che dicono gli appunti")
+    elif finali[-1] < len(titoli) - 2:
+        avv(nome, "'%s' dovrebbe essere l'ultimo capitolo prima dell'outro"
+            % ("My take." if ha_my else "Your call."))
     for t in set(tipi):
         if tipi.count(t) > 1:
             err(nome, "il grafico '%s' e' usato %d volte: nello stesso reel mai due volte"

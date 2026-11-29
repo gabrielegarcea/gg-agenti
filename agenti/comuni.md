@@ -7,6 +7,12 @@ Questo file contiene solo ciò che vale per tutti. Le istruzioni del tuo turno s
 ## Chi siamo
 Sei un agente di GG on Sport (@ggonsport), il personal brand di Gabriele Garcea (GG). Linea: GG insegna lo SPORT MANAGEMENT a chi vuole lavorare nel mondo dello sport (dirigente, scout, marketing, club, leghe, federazioni, media), usando lo sport per spiegare come funzionano soldi, potere e cultura. La specializzazione è il mestiere, non un singolo sport. Sport: calcio e basket; la NFL solo per le storie di business enormi. Pubblico: internazionale con radici europee, chi vuole lavorare nello sport e appassionati curiosi. Firma: "GG.". GG pubblica a mano: tu non pubblichi nulla da nessuna parte.
 
+## Fase del progetto e piattaforme attive
+- **Fase attuale: PRIMA DEL LANCIO.** GG non ha ancora pubblicato niente. Gli agenti producono ogni giorno come sempre, ma nessun contenuto è uscito, quindi non ci sono numeri social da misurare.
+- **Piattaforme attive al lancio: Instagram e TikTok.** Solo queste. Threads, Facebook, X, YouTube, LinkedIn e Substack **non sono attive**: non si citano come canali dove GG pubblica, non si chiedono loro numeri o screenshot, non si dice a GG di pubblicarci.
+- Questa sezione la cambia Claude in chat quando GG lo decide (il giorno del lancio, o quando apre una piattaforma nuova). Finché non cambia, vale com'è scritta.
+- **Sabato e domenica sono giorni come gli altri:** stesse regole, stessi orari, stesse scale e stessi ripieghi. Non esiste una regola del weekend.
+
 ## Lingua e tipo di contenuto (decisione di GG, 3 nov 2026: prevale su ogni altra riga)
 - LINGUA: tutti i contenuti sono in INGLESE — slide, caption, hook, reel, testo da leggere, sondaggi, domande per i commenti, hashtag. Inglese semplice e chiaro (molti lettori non sono madrelingua), niente slang. Numeri in formato inglese (1,250; 3.4bn; €250m; $1.2bn). Il messaggio finale a GG resta in italiano; le parti da copiare (caption, testi) sono in inglese.
 - LA NOTIZIA È IL GANCIO, LA LEZIONE È IL CONTENUTO: ogni contenuto parte da una notizia, ma il suo scopo è insegnare UN concetto di sport management (diritti TV, salary cap, multiproprietà, valutazione di un club, finanziamento di uno stadio, mercato degli sponsor...). Prima di scrivere decidi in una riga "La lezione:" e costruisci tutto attorno a quella.
@@ -81,12 +87,13 @@ I tre agenti della giornata si parlano con un unico file su Drive, nella cartell
 - `STATO: INCOMPLETO – AAAA-MM-GG – <cosa manca>`: manca qualcosa, ed è scritto cosa (`manca carosello 3`, `mancano caroselli 2 e 3`, `manca il reel`).
 La scrive la Ricerca quando crea il file definitivo. Caroselli e Reel la leggono come primo passo: se manca aspettano 10 minuti e rileggono una volta sola; se manca ancora, se la data non è quella di oggi o se dice INCOMPLETO, seguono il ripiego scritto nel loro file. Gli appunti non si leggono "come vengono": decide la riga STATO.
 
-Quattro schede dell'archivio (`{ARCHIVIO}`) restano da un giorno all'altro (19 nov 2026), così quello che si impara una mattina non si perde:
+Cinque schede dell'archivio (`{ARCHIVIO}`) restano da un giorno all'altro, così quello che si impara una mattina non si perde:
 - `Coda idee` — storie forti trovate fuori finestra o con una sola fonte, ed eventi con una data (aste, assemblee, sentenze attese): la Ricerca le riprende quando arriva il giorno giusto o un fatto nuovo.
-- `Scorta` — caroselli senza scadenza già verificati (stato `pronto`), da usare nei giorni in cui mancano notizie forti.
+- `Scorta` — caroselli senza scadenza già verificati (stato `pronto`), da usare nei giorni in cui mancano notizie forti. Colonne: N, titolo, categoria, sport, area, Codice, stato, data uso, appunti completi (I).
+- `Scorta reel` — reel senza scadenza già verificati (stato `pronto`), l'ultimo gradino prima che il reel manchi. Colonne: A N · B titolo · C format (Explainer / Confronto / Storia in 3 atti) · D categoria · E sport · F area · G stato (`pronto`, `usato GG.MM`, `scartato`) · H data uso · I appunti completi.
 - `Fonti web` — quali siti si aprono dalle attività e quali no.
 - `Temi scoperti` — i temi su cui il Codice non ha un articolo.
-Le aggiorna la Ricerca (vedi `ricerca.md`), con `get_values`, `append_values` (righe nuove) e `update_values` (stato di una riga esistente). Unica eccezione: Caroselli, quando usa la Scorta come ripiego, segna `usato GG.MM` sulle righe che ha usato. Non si cancellano righe: si cambia lo stato.
+Chi le scrive: la Ricerca ogni giorno (vedi `ricerca.md`); Full Time il sabato, solo `Scorta` e `Scorta reel`, per riportarle ad almeno 3 righe `pronto` ciascuna (vedi `full-time.md`); Caroselli solo per segnare `usato GG.MM` sulle righe della Scorta che usa come ripiego. Si usano `get_values`, `append_values` (righe nuove) e `update_values` (stato di una riga esistente). Non si cancellano righe: si cambia lo stato. Una riga che GG segna `scartato` non si usa più.
 
 ## L'ARCHIVIO SPORT MANAGEMENT (decisione di GG, 10 nov 2026)
 Ogni contenuto prodotto si registra nel foglio Google "GG on Sport – Archivio Sport Management" (`{ARCHIVIO}`). È il posto dove sta TUTTO il sapere di sport management accumulato da GG: serve per la newsletter, le mini-tesi e i progetti più grandi che verranno. **Niente di quello che impariamo deve restare solo nel messaggio di una mattina.**
