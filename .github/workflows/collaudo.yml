@@ -28,13 +28,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
 
@@ -58,10 +58,16 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # serve la storia: git deve vedere che stabile e' un antenato di questo commit
       - name: Sposta stabile sul commit collaudato
         run: |
-          # Solo avanti (fast-forward): se stabile non e' un antenato di questo commit,
-          # GitHub rifiuta il push e il passo fallisce invece di riscrivere la storia.
+          # Solo avanti (fast-forward): se stabile non e' un antenato di questo commit
+          # (main riscritto, o un commit piu' nuovo gia' promosso) il passo fallisce e stabile resta com'e'.
+          if git rev-parse -q --verify origin/stabile >/dev/null; then
+            git merge-base --is-ancestor origin/stabile "$GITHUB_SHA" || {
+              echo "::error::stabile ($(git rev-parse --short origin/stabile)) non e' un antenato di ${GITHUB_SHA::7}: non lo sposto"; exit 1; }
+          fi
           git push origin "${GITHUB_SHA}:refs/heads/stabile"
           echo "stabile -> ${GITHUB_SHA}"
