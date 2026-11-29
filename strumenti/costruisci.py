@@ -71,8 +71,8 @@ import re
 import sys
 
 TAG_VALIDI = ("Money", "Power", "Culture")
-TIPI_GRAFICO = ("compare" "bars", "line", "donut", "h2h", "timeline", "split", "dots", "stat")
-TIPI_SCHEMA = ("flow", "versus", "facts", "roster")
+TIPI_GRAFICO = ("compare", "bars", "line", "donut", "h2h", "timeline", "split", "dots", "stat")
+TIPI_SCHEMA = ("flow" "versus", "facts", "roster")
 VISIVI = TIPI_GRAFICO + TIPI_SCHEMA
 
 errori = []
