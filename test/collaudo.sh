@@ -95,6 +95,23 @@ else
   ko "reel.mp4 non creato"
 fi
 
+passo "pacchetto.py + coda.py (montaggio su GitHub)"
+cp lavoro/voce-guida.wav lavoro/voce-prova.wav
+python3 -c "import json;p='lavoro/reel.json';d=json.load(open(p));d['audio']='voce-prova.wav';json.dump(d,open(p,'w'))"
+esegui python3 -I "$REPO/strumenti/reel/pacchetto.py" crea "$HOME/ggm/lavoro/reel.json" "$HOME/pacchetto.zip"
+mkdir -p "$HOME/estratto"
+esegui python3 -I "$REPO/strumenti/reel/pacchetto.py" estrai "$HOME/pacchetto.zip" "$HOME/estratto"
+for f in ggm/lavoro/reel.json ggm/lavoro/voce-prova.wav gg/foto/home_of_fifa.jpg gg/foto/fifa_logo.png; do
+  [ -s "$HOME/estratto/$f" ] || ko "pacchetto: manca $f"
+done
+printf 'data,tentativo,pacchetto,tipo\n2026-12-01,1,1AbCdEfGhIjKlMnOpQrStUvWxYz012345,produzione\n2026-12-01,2,id non valido,prova\n' > "$HOME/coda.csv"
+echo "reel-2026-12-01-t0" > "$HOME/release.txt"
+out=$(python3 -I "$REPO/strumenti/reel/coda.py" "$HOME/coda.csv" "$HOME/release.txt" 2026-11-30 2>&1); echo "$out"
+echo "$out" | grep -q 'da montare: reel-2026-12-01-t1 (produzione)' || ko "coda.py non sceglie la riga giusta"
+echo "reel-2026-12-01-t1" >> "$HOME/release.txt"
+out=$(python3 -I "$REPO/strumenti/reel/coda.py" "$HOME/coda.csv" "$HOME/release.txt" 2026-11-30 2>&1); echo "$out"
+echo "$out" | grep -q 'niente da montare' || ko "coda.py rimonta una riga gia' fatta o accetta un ID non valido"
+
 echo
 if [ "$FALLITI" -eq 0 ]; then
   echo "COLLAUDO OK"

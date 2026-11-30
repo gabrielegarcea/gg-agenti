@@ -44,5 +44,5 @@ Tre turni, tre sessioni separate che si passano un file di appunti su Drive: Ric
 
 ## Il repository
 - In sola lettura per gli agenti: niente modifiche, niente commit, niente push. I loghi nuovi si elencano nel messaggio finale e li aggiunge GG.
-- `strumenti/`: `render.js` (caroselli), `logo.py` (loghi), `voce_guida.py` e `align.py` (sottotitoli), `reel/` (motore reel), `controllo.py` (controllo automatico dei JSON prima del render: lunghezze, slide obbligatorie, loghi, numeri, marker doppi, parole italiane; con `--timeline` misura i buchi sullo schermo del reel; i test sono in `test_controllo.py`), `reel/zone.py` (disegna le zone morte di Instagram sulle anteprime).
+- `strumenti/`: `render.js` (caroselli), `logo.py` (loghi), `voce_guida.py` e `align.py` (sottotitoli), `reel/` (motore reel), `controllo.py` (controllo automatico dei JSON prima del render: lunghezze, slide obbligatorie, loghi, numeri, marker doppi, parole italiane; con `--timeline` misura i buchi sullo schermo del reel; i test sono in `test_controllo.py`), `reel/zone.py` (disegna le zone morte di Instagram sulle anteprime), `reel/pacchetto.py`, `reel/coda.py` e `reel/monta.sh` (il montaggio del reel su GitHub, workflow `monta-reel.yml`).
 - `loghi/`: archivio loghi; `loghi/auto/` = loghi aggiunti dopo.

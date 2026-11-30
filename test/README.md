@@ -16,6 +16,7 @@ Si lancia anche a mano, da qualsiasi cartella: `bash test/collaudo.sh` (circa 2-
   1. `strumenti/test_controllo.py`
   2. caroselli: `prepara.py caroselli` → `costruisci.py voceN.json nN.json --loghi` → `controllo.py` sui JSON e sulle caption con `--numeri numeri.txt` → `render.js` (un PNG per slide) → `grafici.py` (una slide per ogni tipo)
   3. reel: `prepara.py reel` → `controllo.py reel.json` → `voce_guida.py` + `timing.py` → `controllo.py --timeline` → `render.js` (MP4 1080x1920 con audio, più di 30 secondi)
+  4. montaggio su GitHub: `reel/pacchetto.py crea` e `estrai` sul reel di prova (tutti i file tornano al loro posto), `reel/coda.py` su una coda finta (sceglie la riga giusta, salta un ID non valido e una riga già montata)
 
 Un passo fallisce se esce con errore, se stampa una riga `ERRORE` o se `render.js` dice `ATTENZIONE: testo troppo lungo`.
 
