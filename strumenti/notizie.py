@@ -6,7 +6,12 @@ Ricerca. Scrive SOLO titolo, data, testata e link: mai il testo degli articoli
 (il repository e' pubblico).
 
 Uso:
-    python3 strumenti/notizie.py strumenti/feed.txt notizie/2026-12-01.md
+    python3 strumenti/notizie.py strumenti/feed.txt notizie/2026-12-01.md [notizie/2026-11-30.md]
+
+L'Action gira ogni 3 ore. Ogni giro ACCUMULA: tiene le voci gia' nel file del giorno
+(o, al primo giro del giorno, quelle del file di ieri passato come terzo argomento),
+aggiunge le nuove, toglie i doppioni (stesso link) e quelle piu' vecchie di 7 giorni.
+Cosi' un feed corto (Calcio e Finanza da' solo le ultime 6 voci) non perde niente fra un giro e l'altro.
 
 `feed.txt`: una riga per feed, `Testata | indirizzo`; le righe che iniziano con # sono note.
 Esce sempre con 0: un feed che non risponde e' una riga "errore" nel file, non un blocco.
@@ -101,46 +106,72 @@ def voci(xml):
     return out
 
 
+RIGA = re.compile(r"^- (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC · \*\*(.+?)\*\* · (.*) · (\S+)$")
+
+
+def leggi_precedenti(path):
+    """Le voci gia' scritte in un file del giorno: {link: (data, testata, titolo)} e i giri fatti."""
+    voci_vecchie, giri = {}, []
+    try:
+        testo = open(path, encoding="utf-8").read()
+    except (FileNotFoundError, TypeError):
+        return voci_vecchie, giri
+    for riga in testo.splitlines():
+        m = RIGA.match(riga.strip())
+        if m:
+            quando = dt.datetime.strptime(m.group(1), "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc)
+            voci_vecchie[m.group(4)] = (quando, m.group(2), m.group(3))
+        elif riga.startswith("Giri di oggi (UTC):"):
+            giri = [g.strip() for g in riga.split(":", 1)[1].split(",") if g.strip()]
+    return voci_vecchie, giri
+
+
 def main(argv):
     if len(argv) < 3:
         print(__doc__)
         return 2
     feed, dest = argv[1], argv[2]
+    ieri = argv[3] if len(argv) > 3 else None
     adesso = dt.datetime.now(dt.timezone.utc)
-    recenti, settimana, stato = [], [], []
-    visti = set()
+    stato = []
+    tutte, giri = leggi_precedenti(dest)       # {link: (data, testata, titolo)}
+    if not tutte and not giri:                 # primo giro del giorno: si parte da ieri
+        tutte, _ = leggi_precedenti(ieri)
+    prima = len(tutte)
+    giri.append(adesso.strftime("%H:%M"))
     for nome, url in leggi_feed_txt(feed):
         try:
             lista = voci(scarica(url))
         except Exception as e:  # noqa: BLE001 — un feed rotto non ferma gli altri
             stato.append("| %s | errore | %s |" % (nome, pulisci(str(e))[:80]))
             continue
-        n36 = n7 = senza_data = 0
+        nuove = senza_data = 0
         for titolo, quando, link in lista:
-            if link in visti:
-                continue
-            visti.add(link)
             if quando is None:
                 senza_data += 1
                 continue
-            eta = adesso - quando
-            riga = (quando, "- %s UTC · **%s** · %s · %s" % (
-                quando.strftime("%Y-%m-%d %H:%M"), nome, titolo.replace("|", "/"), link))
-            if eta <= dt.timedelta(hours=ORE_RECENTI):
-                recenti.append(riga)
-                n36 += 1
-            elif eta <= dt.timedelta(days=GIORNI):
-                settimana.append(riga)
-                n7 += 1
-        stato.append("| %s | ok | %d voci nel feed · %d nelle 36 ore · %d fino a 7 giorni%s |" % (
-            nome, len(lista), n36, n7, " · %d senza data (scartate)" % senza_data if senza_data else ""))
+            if link not in tutte:
+                nuove += 1
+            tutte[link] = (quando, nome, titolo.replace("|", "/").replace(" · ", " - "))
+        stato.append("| %s | ok | %d voci nel feed · %d nuove in questo giro%s |" % (
+            nome, len(lista), nuove, " · %d senza data (scartate)" % senza_data if senza_data else ""))
 
+    recenti, settimana = [], []
+    for link, (quando, nome, titolo) in tutte.items():
+        eta = adesso - quando
+        riga = (quando, "- %s UTC · **%s** · %s · %s" % (
+            quando.strftime("%Y-%m-%d %H:%M"), nome, titolo, link))
+        if eta <= dt.timedelta(hours=ORE_RECENTI):
+            recenti.append(riga)
+        elif eta <= dt.timedelta(days=GIORNI):
+            settimana.append(riga)
     recenti.sort(reverse=True)
     settimana.sort(reverse=True)
     righe = [
         "# Notizie dai feed — %s" % adesso.strftime("%Y-%m-%d"),
         "",
-        "Generato alle %s UTC. Solo titolo, data, testata e link: nessun testo degli articoli." % adesso.strftime("%H:%M"),
+        "Aggiornato alle %s UTC. Solo titolo, data, testata e link: nessun testo degli articoli." % adesso.strftime("%H:%M"),
+        "Giri di oggi (UTC): %s" % ", ".join(giri),
         "Le date sono quelle dichiarate dal feed: la data vera si controlla nell'articolo.",
         "",
         "## Ultime %d ore (%d)" % (ORE_RECENTI, len(recenti)),
@@ -149,14 +180,15 @@ def main(argv):
         "## Da %d ore a %d giorni (%d)" % (ORE_RECENTI, GIORNI, len(settimana)),
     ] + [r for _, r in settimana] + [
         "",
-        "## Stato dei feed",
+        "## Stato dei feed (ultimo giro)",
         "| Testata | Stato | Dettaglio |",
         "|---|---|---|",
     ] + stato + [""]
     with open(dest, "w", encoding="utf-8") as f:
         f.write("\n".join(righe))
-    print("%s: %d voci nelle 36 ore, %d fino a 7 giorni, %d feed (%d in errore)" % (
-        dest, len(recenti), len(settimana), len(stato), sum(1 for s in stato if "| errore |" in s)))
+    print("%s: %d voci nelle 36 ore, %d fino a 7 giorni (%d nuove), %d feed (%d in errore)" % (
+        dest, len(recenti), len(settimana), len(recenti) + len(settimana) - prima if prima else len(recenti) + len(settimana),
+        len(stato), sum(1 for s in stato if "| errore |" in s)))
     return 0
 
 

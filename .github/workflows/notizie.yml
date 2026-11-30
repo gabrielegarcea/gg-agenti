@@ -1,7 +1,9 @@
 # GG on Sport — elenco delle notizie del giorno dai feed (strumenti/notizie.py).
 #
-# Ogni mattina, prima della Ricerca delle 6:45, legge i feed di strumenti/feed.txt e scrive
-# notizie/AAAA-MM-GG.md sul ramo "notizie" (solo titolo, data, testata, link: mai il testo).
+# Ogni 3 ore legge i feed di strumenti/feed.txt e ACCUMULA in notizie/AAAA-MM-GG.md sul ramo
+# "notizie" (solo titolo, data, testata, link: mai il testo), senza doppioni. Il primo giro del
+# giorno parte dal file di ieri, cosi' un feed corto non perde le voci della notte.
+# Il giro delle 5:40 (ora di Roma d'inverno) e' quello che serve alla Ricerca delle 6:45.
 # Il ramo "notizie" e' separato: non tocca main ne' stabile e non fa partire il collaudo.
 # In prova dal 30 nov 2026: la Ricerca NON lo legge finche' GG non decide di attivarlo.
 
@@ -9,7 +11,7 @@ name: Notizie dai feed
 
 on:
   schedule:
-    - cron: "40 4 * * *"   # 5:40 ora di Roma d'inverno (6:40 d'estate): le Action programmate possono partire in ritardo
+    - cron: "40 1-22/3 * * *"   # UTC 1:40, 4:40, 7:40 ... = Roma 2:40, 5:40, 8:40, 11:40, 14:40, 17:40, 20:40, 23:40 d'inverno
   workflow_dispatch:
 
 concurrency:
@@ -45,7 +47,8 @@ jobs:
         run: |
           mkdir -p uscita/notizie
           oggi=$(TZ=Europe/Rome date +%F)
-          python3 codice/strumenti/notizie.py codice/strumenti/feed.txt "uscita/notizie/$oggi.md"
+          ieri=$(TZ=Europe/Rome date -d yesterday +%F)
+          python3 codice/strumenti/notizie.py codice/strumenti/feed.txt "uscita/notizie/$oggi.md" "uscita/notizie/$ieri.md"
 
       - name: Salva sul ramo notizie
         run: |
@@ -53,5 +56,5 @@ jobs:
           git config user.name "gg-notizie"
           git config user.email "actions@users.noreply.github.com"
           git add notizie
-          git commit -q -m "Notizie dai feed $(TZ=Europe/Rome date +%F)" || { echo "niente di nuovo"; exit 0; }
+          git commit -q -m "Notizie dai feed $(TZ=Europe/Rome date '+%F %H:%M')" || { echo "niente di nuovo"; exit 0; }
           git push origin HEAD:notizie
