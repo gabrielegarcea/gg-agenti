@@ -13,7 +13,7 @@ name: Monta il reel
 
 on:
   schedule:
-    - cron: "2-57/5 7-22 * * *"   # ogni 5 minuti, UTC 7-22 = Roma 8:02-23:57 d'inverno
+    - cron: "3-58/5 7-22 * * *"   # ogni 5 minuti, UTC 7-22 = Roma 8:02-23:57 d'inverno
   workflow_dispatch:
 
 concurrency:
