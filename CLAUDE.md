@@ -4,7 +4,7 @@ Questo file lo legge Claude quando lavora in una sessione collegata a questo rep
 
 ## Dove stanno le regole
 - **Unica fonte:** i file di `agenti/`, `REGOLE.md` e `strumenti/` di QUESTO repository. Le attività pianificate fanno `git clone --depth 1 --branch stabile` ogni mattina e leggono solo quello.
-- **Il ramo `stabile`** è l'ultimo commit di `main` che ha passato il collaudo: il workflow `.github/workflows/collaudo.yml` a ogni push su `main` fa girare `test/collaudo.sh` sugli esempi di `test/` e, solo se è verde, sposta `stabile` su quel commit. Su `stabile` non si fa mai push a mano. **Finché in `ggonsport/CANTIERI.md` i prompt nuovi risultano da attivare, le attività clonano ancora `main`.**
+- **Il ramo `stabile`** è l'ultimo commit di `main` che ha passato il collaudo: il workflow `.github/workflows/collaudo.yml` a ogni push su `main` fa girare `test/collaudo.sh` sugli esempi di `test/` e, solo se è verde, sposta `stabile` su quel commit. Su `stabile` non si fa mai push a mano.
 - **I prompt delle attività pianificate** (GG – Ricerca, Caroselli, Reel, Full Time, Analista) contengono solo: clona, leggi `comuni.md` + il tuo file, sicurezza, ID. **Mai una regola di lavoro nei prompt.** Se GG chiede un cambiamento, va nei file qui.
 - Una modifica che resta in chat, in un allegato o in un prompt **non esiste**: domani l'agente non la vede.
 
