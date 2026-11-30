@@ -11,7 +11,7 @@ name: Notizie dai feed
 
 on:
   schedule:
-    - cron: "40 1-22/3 * * *"   # UTC 1:40, 4:40, 7:40 ... = Roma 2:40, 5:40, 8:40, 11:40, 14:40, 17:40, 20:40, 23:40 d'inverno
+    - cron: "40 1-23/3 * * *"   # UTC 1:40, 4:40, 7:40 ... = Roma 2:40, 5:40, 8:40, 11:40, 14:40, 17:40, 20:40, 23:40 d'inverno
   workflow_dispatch:
 
 concurrency:
