@@ -40,7 +40,12 @@ La voce (tutti i campi obbligatori tranne quelli segnati "facoltativo"):
       "aperta": {"titolo": "Two ways to read it",
                  "a": {"name": "...", "label": "says", "text": "...", "soggetto": "..."},
                  "b": {...}},                le due posizioni vere (fatti verificati), slide "Your call"
-      "domanda": "Would you buy in?"
+      "domanda": "Would you buy in?",
+      "scoop": "The Athletic"                facoltativo: SOLO se negli appunti il fatto principale e'
+                                             `Scoop: <testata>`. Una stringa o una lista di nomi
+                                             (["Financial Times", "FT"]). Il nome deve comparire nel
+                                             titolo o nel sottotitolo, in un punto di 'successo' e in
+                                             'fonti' (che finisce sotto ogni slide): l'attribuzione si vede
     }
 
 PIU' SCHEMI, MENO TESTO (GG, 19 nov 2026: "i caroselli sono ancora troppo scritti,
@@ -91,6 +96,19 @@ def parole(s):
 def lung(testo, massimo, dove):
     n = parole(testo)
     dico(n <= massimo, "%s: %d parole, il massimo e' %d. Taglia, non spostare altrove." % (dove, n, massimo))
+
+
+def nomi_scoop(voce):
+    """I nomi con cui si puo' citare la testata dello scoop (vuoto se non c'e' scoop)."""
+    sc = voce.get("scoop")
+    if not sc:
+        return []
+    return [str(x) for x in (sc if isinstance(sc, list) else [sc]) if str(x).strip()]
+
+
+def cita(testo, nomi):
+    t = str(testo or "").lower()
+    return any(n.lower() in t for n in nomi)
 
 
 # ---------------------------------------------------------------- loghi
@@ -393,7 +411,19 @@ def costruisci(voce, data, loghi, mancanti):
         print("  ATTENZIONE  solo %d slide con loghi: la regola ne vuole 2-3. Metti un "
               "'logo' nelle voci del grafico." % con_loghi)
 
-    return {"rubrica": voce.get("rubrica", "Explained"), "date": data, "slides": slides}
+    fuori = {"rubrica": voce.get("rubrica", "Explained"), "date": data, "slides": slides}
+    nomi = nomi_scoop(voce)
+    if nomi:
+        # Scoop di una testata a pagamento (GG, 30 nov 2026): l'attribuzione si vede sempre
+        chi = " / ".join(nomi)
+        dico(cita(voce.get("titolo"), nomi) or cita(voce.get("sottotitolo"), nomi),
+             "scoop: la copertina (titolo o sottotitolo) deve nominare %s" % chi)
+        dico(any(cita(x, nomi) for x in (voce.get("successo") or [])),
+             "scoop: un punto di What happened deve nominare %s (\"%s reports...\")" % (chi, nomi[0]))
+        dico(cita(voce.get("fonti"), nomi),
+             "scoop: 'fonti' deve contenere %s, cosi' compare sotto ogni slide" % chi)
+        fuori["scoop"] = nomi
+    return fuori
 
 
 def main(argv):

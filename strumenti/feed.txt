@@ -1,0 +1,32 @@
+# Feed letti ogni mattina da .github/workflows/notizie.yml (strumenti/notizie.py).
+# Una riga per feed: Testata | indirizzo. Un feed che non risponde compare come "errore"
+# nella tabella in fondo al file del giorno: si corregge l'indirizzo o si toglie la riga.
+# Solo titolo, data, testata e link finiscono nel repository, mai il testo.
+
+# Sport business, calcio
+Inside World Football | https://www.insideworldfootball.com/feed/
+Sportcal | https://www.sportcal.com/feed/
+Calcio e Finanza | https://www.calcioefinanza.it/feed/
+Sport e Finanza | https://www.sportefinanza.it/feed/
+SportBusiness | https://www.sportbusiness.com/feed/
+SportsPro | https://www.sportspromedia.com/feed/
+Front Office Sports | https://frontofficesports.com/feed/
+Insider Sport | https://insidersport.com/feed/
+Sportico | https://www.sportico.com/feed/
+The Stadium Business | https://www.thestadiumbusiness.com/feed/
+
+# Media e diritti TV
+Broadband TV News | https://www.broadbandtvnews.com/feed/
+Advanced Television | https://advanced-television.com/feed/
+
+# Scommesse
+iGaming Business | https://igamingbusiness.com/feed/
+
+# Basket
+Sportando | https://sportando.basketball/feed/
+Eurohoops | https://www.eurohoops.net/feed/
+Basketnews | https://basketnews.com/rss/news.xml
+
+# Testate generaliste, sezione sport o calcio
+BBC Sport calcio | https://feeds.bbci.co.uk/sport/football/rss.xml
+Guardian calcio | https://www.theguardian.com/football/rss

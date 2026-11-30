@@ -8,7 +8,7 @@ Il tuo lavoro: trovare le 4 notizie del giorno (3 per i caroselli + 1 per il ree
 
 ## Non fermarti mai senza appunti
 Caroselli parte alle 7:45 e legge la prima riga del tuo file: se manca o non dice `PRONTO` con la data di oggi, passa al ripiego.
-- **Date:** appena parti calcola con Bash `TZ=Europe/Rome date +%d.%m` (il 23 novembre dà `23.11`, serve per i nomi dei file) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`, serve per la riga STATO e per il Log). Usa sempre i valori copiati, mai scritti a mano.
+- **Date:** appena parti calcola con Bash `TZ=Europe/Rome date +%d.%m` (il 23 novembre dà `23.11`, serve per i nomi dei file), `TZ=Europe/Rome date +%F` (dà `2026-11-23`, serve per la riga STATO e per il Log) e `TZ=Europe/Rome date +%H:%M` (l'ora di inizio, serve per la misura nel Log). Usa sempre i valori copiati, mai scritti a mano.
 - **Orari** (ora di Roma, controllali con `TZ=Europe/Rome date +%H:%M` dopo ogni fase):
   - **7:10** — devono essere arrivati i referti dei tre sotto-agenti di ricerca. Vai avanti con quelli che hai e ferma con TaskStop quelli che non hanno risposto. Dopo le 7:10 non si lancia più nessun sotto-agente di ricerca: né il rilancio su Opus di un referto fallito o inutilizzabile, né il rilancio su altre aree della sezione 3 (ognuno al massimo una volta).
   - **7:20** — scegli le notizie, comunque vada.
@@ -54,8 +54,9 @@ Istruzioni identiche per tutti e tre (scrivile nel prompt del sotto-agente):
    - Contesto per la caption: precedenti, un caso simile in un'altra lega o paese, cifre di confronto, chi ci guadagna e chi ci perde, cosa succede dopo
    - Segnali di rumore online trovati, con link: quante testate distinte ne parlano, se è in apertura o tra i più letti di un grande sito, se un articolo aperto riporta numeri di visualizzazioni o polemiche sui social
    - Sport (calcio / basket / NFL) e area (Europa / Nord America / Mondo)
-5. Non scrivere contenuti, non proporre opinioni, non inventare numeri, non arrotondare. Se per un dato hai trovato un solo articolo, scrivi "1 articolo" accanto.
-6. In fondo, una riga: i siti che si sono aperti e quelli che hanno rifiutato (servono per aggiornare la scheda `Fonti web`). E, se le trovi, le storie forti ma fuori dalle 36 ore o con un evento in arrivo (con la data e 2 link): vanno nella scheda `Coda idee`.
+5. Non scrivere contenuti, non proporre opinioni, non inventare numeri, non arrotondare. Se per un dato hai trovato un solo articolo, scrivi "1 articolo" accanto. Se un articolo dice di riprendere un'altra testata ("according to The Athletic", "as first reported by the FT"), scrivi `ripreso da <testata>`.
+5b. Dopo le candidate, l'elenco di TUTTE le altre notizie di sport business che hai visto e lasciato fuori, una riga ciascuna: titolo, data, link, motivo in poche parole (`più vecchia di 7 giorni`, `fuori tema`, `vietata`, `1 articolo`...).
+6. In fondo, la misura (`comuni.md`: ricerche fatte, pagine aperte, pagine rifiutate) e una riga con i siti che si sono aperti e quelli che hanno rifiutato (servono per aggiornare la scheda `Fonti web`). E, se le trovi, le storie forti ma fuori dalle 36 ore o con un evento in arrivo (con la data e 2 link): vanno nella scheda `Coda idee`.
 
 ## 3. Scelta delle 4 notizie
 Dai referti scegli 3 notizie per i caroselli, idealmente una MONEY, una POWER, una CULTURE, ognuna con una lezione DIVERSA (mai due lezioni sullo stesso concetto nello stesso giorno). Privilegia la storia dietro la notizia, numeri concreti (servono per i grafici), collegamenti non ovvi, aree geografiche diverse. A parità di forza, preferisci le notizie su cui il Codice GG ha qualcosa da dire.
@@ -73,7 +74,7 @@ SPORT E VARIETÀ (decisione di GG, 18 nov 2026: radici europee, sguardo internaz
 - Mai 2 notizie sulla stessa istituzione, lega, club o persona, e mai lo stesso tema due volte (due notizie di diritti TV = vietato).
 - Varia anche rispetto ai giorni precedenti (dalla scheda `Antiripetizione`): evita lo stesso tema generale due giorni di fila, anche con soggetti diversi. E non ripetere una lezione che la scheda `Lezioni` dà come già insegnata di recente.
 - Se le notizie nuove forti sono poche, fai rilanciare un sotto-agente su altre aree europee (Spagna, Inghilterra, Germania, Francia, Olanda, Portogallo, Scozia, Turchia, Grecia) e solo dopo sul resto del mondo: non ripescare mai notizie già usate per riempire.
-- **FONTE UNICA (GG, 19 nov 2026):** una notizia si sceglie solo se il fatto principale (cosa è successo) e i numeri del grafico hanno 2 fonti. Una storia che si regge su fatti a fonte unica (come Lokomotiv Plovdiv il 19 nov) non passa, anche se è bella: va nella scheda `Coda idee` in attesa di una seconda fonte. I fatti a fonte unica possono stare negli appunti SOLO nel "Contesto per la caption", marcati `1 fonte: <testata>`, perché in caption entrano solo attribuiti.
+- **FONTE UNICA (GG, 19 nov 2026):** una notizia si sceglie solo se il fatto principale (cosa è successo) e i numeri del grafico hanno 2 fonti, oppure sono uno **scoop di una testata a pagamento** con tutte e quattro le condizioni di `comuni.md` (2 riprese con pezzo proprio, niente accuse o illeciti, numeri solo se 2 riprese li scrivono uguali, attribuzione sempre visibile). Una storia che si regge su fatti a fonte unica (come Lokomotiv Plovdiv il 19 nov) non passa, anche se è bella: va nella scheda `Coda idee` in attesa di una seconda fonte. I fatti a fonte unica possono stare negli appunti SOLO nel "Contesto per la caption", marcati `1 fonte: <testata>`, perché in caption entrano solo attribuiti.
 - **I CAROSELLI SONO SEMPRE 3: LA SCALA.** Si riempiono in quest'ordine e non ci si ferma sotto 3 finché c'è un gradino da scendere:
   1. notizie delle ultime 36 ore con 2 fonti;
   2. fatti degli ultimi 7 giorni con 2 fonti, dai referti o dalle righe `aperta` della `Coda idee`. Negli appunti hanno `[7 gg]` nel titolo e sotto la riga `Per chi scrive: fatto fino a 7 giorni, titolo e caption non dicono today, yesterday, breaking, just`;
@@ -91,7 +92,7 @@ SPORT E VARIETÀ (decisione di GG, 18 nov 2026: radici europee, sguardo internaz
 
 ## 4. Verifica (la fai tu, con un quarto sotto-agente che rilegge)
 Lancia un sotto-agente su Sonnet con l'elenco di TUTTI i fatti che hai scelto di usare (numeri, date, nomi, citazioni, "per la prima volta", "il più grande") e i link indicati dai primi tre. Istruzioni per lui: riapri ogni link con WebFetch (solo link usciti da una WebSearch: per gli altri cerca il titolo e apri il risultato) e per ogni fatto riporta, articolo per articolo, cosa c'è scritto: valore esatto, testata, data di pubblicazione, link, agenzia se il pezzo è ripreso da un'agenzia, oppure "non c'è" / "pagina non aperta". Niente giudizi, niente riscritture.
-Sul referto decidi tu, fatto per fatto, con le regole del Fact-check di `comuni.md`: **confermato** se 2 testate distinte riportano lo stesso valore e non sono la stessa agenzia; **a fonte unica** se c'è un solo articolo, o due copie della stessa agenzia; **diverso** se le fonti non coincidono (vale il valore con 2 fonti, se c'è). Ogni fatto non confermato lo togli dagli appunti o lo riscrivi senza il dato, e lo annoti nella sezione "Restano deboli".
+Sul referto decidi tu, fatto per fatto, con le regole del Fact-check di `comuni.md`: **confermato** se 2 testate distinte riportano lo stesso valore, non sono la stessa agenzia e non riprendono entrambe la stessa testata; **scoop** se nasce da una testata a pagamento e valgono le quattro condizioni di `comuni.md` (negli appunti con la riga `Scoop:`); **a fonte unica** se c'è un solo articolo, due copie della stessa agenzia, o riprese di uno scoop che non rispetta le quattro condizioni; **diverso** se le fonti non coincidono (vale il valore con 2 fonti, se c'è). Ogni fatto non confermato lo togli dagli appunti o lo riscrivi senza il dato, e lo annoti nella sezione "Restano deboli".
 
 ## 5. Format del reel di oggi (rotazione)
 Guarda nella scheda `Antiripetizione` (colonna `Formato` e, nella scheda `Contenuti`, la colonna `Grafico / Format reel`) quale format è stato usato negli ultimi due giorni e scegli il successivo nella rotazione **Explainer → Confronto → Storia in 3 atti → Explainer...** (i tre format sono descritti in `agenti/reel.md`). Se la notizia del reel non si presta al format di turno (es. "Confronto" senza due soggetti confrontabili con dati verificati), passa al successivo e scrivi negli appunti perché. Scrivi negli appunti il format scelto: l'agente Reel non lo decide.
@@ -116,6 +117,7 @@ Struttura, in italiano tranne i nomi propri:
 STATO: PRONTO – AAAA-MM-GG
 # Appunti GG.MM.AAAA
 ## Carosello 1 — <titolo> [Money|Power|Culture] [calcio|basket|NFL] [Europa|Nord America|Mondo]
+Scoop: <testata> (riprese: <testata 1>, <testata 2>)   ← solo se il fatto principale è uno scoop
 Lezione: <una riga>
 Fatti verificati: <un elenco, ognuno con i 2 link>
 Contesto per la caption: <precedenti, casi simili, cifre di confronto, chi vince/chi perde, cosa succede dopo>
@@ -135,7 +137,12 @@ Segnali di rumore: <almeno 2, con link; solo al gradino a>
 <i fatti con 1 sola fonte, scartati o riscritti>
 ## Note per chi viene dopo
 <qualsiasi cosa serva a Caroselli e Reel: ID mancanti, fonti rifiutate, avvisi>
+## Misura della ricerca
+Inizio <HH:MM> · referti arrivati <HH:MM> · file creato <HH:MM>
+<una riga per sotto-agente: ambito · ricerche N · pagine aperte M · rifiutate K · candidate J (36h: X)>
+Notizie viste: <tutte, una riga ciascuna: titolo · data · testata · link · usata / scartata e perché>
 ```
+La sezione "Misura della ricerca" non la legge nessun turno: serve a GG per confrontare quello che trovano i sotto-agenti con i feed delle testate. Copia gli elenchi dei referti così come sono, senza ricerche in più.
 
 Non mettere negli appunti testi già scritti per le slide o per il reel: quelli li scrivono gli agenti dopo. Gli appunti sono materia prima, non bozze.
 
@@ -154,7 +161,7 @@ Ultima cosa prima del Log, e solo se il file definitivo `appunti-<data>.md` esis
 Le righe della scheda `Contenuti` le scrivono gli agenti che producono i contenuti (Caroselli e Reel), alla fine dei loro turni: così l'archivio registra quello che è stato davvero prodotto. Tu nel foglio scrivi solo le schede della sezione 7b e la tua riga del `Log`. Negli appunti, però, metti per ogni notizia tutto quello che servirà a riempire la riga (lezione, meccanismo, numeri, opinione, articolo del Codice, tema, soggetti, fonti): se manca negli appunti, finisce che manca nell'archivio.
 
 ## 9. Riga del Log (ultima chiamata)
-Come dice `comuni.md`, sezione "Il Log": `Ricerca`, esito `OK` se la riga STATO dice PRONTO, `PARZIALE` se dice INCOMPLETO (nota: cosa manca), `FERMO` se il file definitivo non è stato creato.
+Come dice `comuni.md`, sezione "Il Log": `Ricerca`, esito `OK` se la riga STATO dice PRONTO, `PARZIALE` se dice INCOMPLETO (nota: cosa manca), `FERMO` se il file definitivo non è stato creato. La Nota comincia sempre con la misura, anche se l'esito è OK: `inizio HH:MM · ricerche N · pagine M · candidate J (36h: X) ·` e poi il resto.
 
 ## 10. Messaggio finale (molto corto)
 Tu sei l'unico dei tre a non consegnare materiale a GG, quindi il tuo messaggio è il più corto di tutti: 4-6 righe in italiano, senza introduzioni e senza riepilogo dei passaggi.

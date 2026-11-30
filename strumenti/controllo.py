@@ -225,6 +225,51 @@ def controlla_schema(dove, s):
 
 
 # ---------------------------------------------------------------- carosello
+def nomi_scoop(d):
+    sc = d.get("scoop")
+    if not sc:
+        return []
+    return [str(x) for x in (sc if isinstance(sc, list) else [sc]) if str(x).strip()]
+
+
+def cita(testo, nomi):
+    t = str(testo or "").lower()
+    return any(n.lower() in t for n in nomi)
+
+
+def controlla_scoop_carosello(nome, d, nomi):
+    """Scoop di una testata a pagamento (GG, 30 nov 2026): attribuzione sempre visibile."""
+    chi = " / ".join(nomi)
+    slides = d.get("slides") or []
+    if slides and not cita(testo_slide(slides[0]), nomi):
+        err(nome + " sl.01", "scoop: la copertina deve nominare %s" % chi)
+    wh = [s for s in slides if "what happened" in str(s.get("title", "")).lower()]
+    if wh and not any(cita(testo_slide(s), nomi) for s in wh):
+        err(nome, "scoop: la slide What happened deve dire chi lo riporta (%s)" % chi)
+    for i, s in enumerate(slides):
+        if s.get("source") and not cita(s.get("source"), nomi):
+            err("%s sl.%02d" % (nome, i + 1), "scoop: la riga delle fonti deve contenere %s" % chi)
+
+
+def controlla_scoop_caption(nome, testo, nomi):
+    prima = testo.strip().split("\n")[0]
+    if not cita(prima, nomi):
+        err(nome, "scoop: la prima riga della caption deve nominare %s" % " / ".join(nomi))
+
+
+def controlla_scoop_reel(nome, d, nomi):
+    caps = d.get("chapters") or d.get("capitoli") or []
+    inizio = [d.get("cover") or {}] + caps[:1]
+    if not any(cita(json.dumps(x, ensure_ascii=False), nomi) for x in inizio):
+        err(nome, "scoop: la cover o il primo capitolo (testo o voce) deve nominare %s"
+            % " / ".join(nomi))
+
+
+def numero_file(p):
+    m = re.findall(r"\d+", p.split("/")[-1])
+    return m[-1] if m else None
+
+
 def controlla_carosello(path, d):
     nome = path.split("/")[-1]
     slides = d.get("slides") or []
@@ -741,11 +786,14 @@ def main(paths):
     captions = [p for p in paths if p.endswith(".txt")]
 
     grafici_caroselli = {}
+    testi_caption = {}
+    scoop_per_numero = {}
     for p in paths:
         try:
             if p.endswith(".txt"):
                 with open(p, encoding="utf-8") as f:
-                    controlla_caption(p, f.read())
+                    testi_caption[p] = f.read()
+                controlla_caption(p, testi_caption[p])
                 continue
             with open(p, encoding="utf-8") as f:
                 d = json.load(f)
@@ -758,6 +806,8 @@ def main(paths):
 
         if "chapters" in d or "capitoli" in d:
             controlla_reel(p, d)
+            if nomi_scoop(d):
+                controlla_scoop_reel(p.split("/")[-1], d, nomi_scoop(d))
             if timeline:
                 try:
                     with open(timeline, encoding="utf-8") as f:
@@ -766,10 +816,18 @@ def main(paths):
                     err(timeline, "timeline non leggibile: %s" % e)
         elif "slides" in d:
             grafici_caroselli[p] = controlla_carosello(p, d)
+            if nomi_scoop(d):
+                controlla_scoop_carosello(p.split("/")[-1], d, nomi_scoop(d))
+                scoop_per_numero[numero_file(p)] = nomi_scoop(d)
             if permessi is not None:
                 controlla_numeri(p.split("/")[-1], d, permessi)
         else:
             err(p, "non riconosciuto: manca 'slides' (carosello) o 'chapters' (reel)")
+
+    for p, testo in testi_caption.items():
+        nomi = scoop_per_numero.get(numero_file(p))
+        if nomi:
+            controlla_scoop_caption(p.split("/")[-1], testo, nomi)
 
     if len(grafici_caroselli) == 3:
         primi = [g[0] for g in grafici_caroselli.values() if g]

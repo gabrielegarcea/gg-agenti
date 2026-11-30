@@ -25,6 +25,8 @@ In **tutti e tre** valgono gli elementi fissi decisi da GG: un elemento `term` (
 
 **`My take.` solo da un articolo del Codice (GG, 19 nov 2026).** Se negli appunti c'è `nessun articolo → Your call`, il capitolo si chiama `Your call.`: le due posizioni vere, una frase ciascuna, attribuite a chi le sostiene ("LaLiga says...", "Real Madrid argues..."), con un elemento `text` a due righe; nessuna opinione di GG. Il sondaggio dell'outro chiede da che parte sta lo spettatore. `controllo.py` accetta l'uno o l'altro, mai tutti e due: scegli quello che dicono gli appunti.
 
+**Scoop (GG, 30 nov 2026).** Se negli appunti il reel ha la riga `Scoop: <testata>`, il fatto si dice sempre attribuito ("The Athletic reports...", "according to the FT"), mai come accertato: nel reel.json metti `"scoop": "<testata>"` (o una lista con la sigla) e il nome della testata nella cover o nel primo capitolo, nel testo o nella voce; nella caption, nella prima riga. `controllo.py` blocca il reel se manca. Numeri solo quelli che gli appunti danno come scritti da 2 riprese.
+
 ### Format A — Explainer (quello di sempre, più stretto)
 Quando: la notizia ha un meccanismo da spiegare e 2-4 numeri buoni.
 Capitoli: cosa è successo (una frase) → perché ti riguarda → il meccanismo spiegato semplice (qui il `term`) → i numeri → `Who wins, who loses.` → `My take.` o `Your call.` → outro.

@@ -5,6 +5,8 @@
 
 Verifica il capitolo finale del reel: "My take." quando un articolo del Codice
 copre il tema, "Your call." quando gli appunti dicono "nessun articolo → Your call".
+E lo scoop di una testata a pagamento: la testata si vede in copertina, What happened,
+riga delle fonti, prima riga della caption, inizio del reel.
 """
 
 import copy
@@ -93,6 +95,61 @@ class CarosselloYourCall(unittest.TestCase):
             {"type": "end"}]}
         controllo.controlla_carosello("n1.json", d)
         self.assertFalse([r for r in controllo.ERRORI if "manca la slide 'my take'" in r.lower()])
+
+
+class Scoop(unittest.TestCase):
+    """Scoop di una testata a pagamento (GG, 30 nov 2026): la testata si vede sempre."""
+    def setUp(self):
+        controllo.ERRORI.clear()
+        controllo.AVVISI.clear()
+
+    def carosello(self, cover, punto, fonti):
+        return {"scoop": ["Financial Times", "FT"], "slides": [
+            {"type": "cover", "title": cover, "sub": "New shares, same owner"},
+            {"type": "text", "title": "What happened", "points": [punto], "source": fonti},
+            {"type": "flow", "title": "How it works", "steps": [], "source": fonti},
+            {"type": "end", "title": "Would you buy in?"}]}
+
+    def scoop_errori(self):
+        return [r for r in controllo.ERRORI if "scoop" in r]
+
+    def test_attribuito_dappertutto_passa(self):
+        d = self.carosello("Newcastle opens the door, the FT reports",
+                           "The FT reports PIF wants partners", "FT, The New Arab, IWF")
+        controllo.controlla_scoop_carosello("n2.json", d, controllo.nomi_scoop(d))
+        self.assertEqual(self.scoop_errori(), [])
+
+    def test_copertina_senza_testata(self):
+        d = self.carosello("Newcastle opens the door", "The FT reports PIF wants partners",
+                           "FT, IWF")
+        controllo.controlla_scoop_carosello("n2.json", d, controllo.nomi_scoop(d))
+        self.assertTrue(any("copertina" in r for r in self.scoop_errori()))
+
+    def test_what_happened_e_fonti_senza_testata(self):
+        d = self.carosello("FT: Newcastle opens the door", "PIF wants partners", "IWF")
+        controllo.controlla_scoop_carosello("n2.json", d, controllo.nomi_scoop(d))
+        e = self.scoop_errori()
+        self.assertTrue(any("What happened" in r for r in e), e)
+        self.assertTrue(any("fonti" in r for r in e), e)
+
+    def test_caption_prima_riga(self):
+        controllo.controlla_scoop_caption("caption2.txt", "Newcastle wants partners\nThe FT reports...",
+                                          ["FT"])
+        self.assertTrue(self.scoop_errori())
+
+    def test_reel(self):
+        d = reel("Your call.")
+        d["scoop"] = "The Athletic"
+        controllo.controlla_scoop_reel("reel.json", d, controllo.nomi_scoop(d))
+        self.assertTrue(self.scoop_errori())
+        controllo.ERRORI.clear()
+        d["chapters"][0]["steps"][0]["say"] = "The Athletic reports a club sold a stake"
+        controllo.controlla_scoop_reel("reel.json", d, controllo.nomi_scoop(d))
+        self.assertEqual(self.scoop_errori(), [])
+
+    def test_senza_scoop_nessun_controllo(self):
+        d = reel("My take.")
+        self.assertEqual(controllo.nomi_scoop(d), [])
 
 
 if __name__ == "__main__":

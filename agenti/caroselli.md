@@ -126,6 +126,8 @@ In inglese. Chi ha letto le slide deve uscirne sapendo qualcosa in più: non rip
 
 **Fatti a fonte unica (GG, 19 nov 2026):** in caption possono entrare solo quelli marcati `1 fonte` negli appunti, e solo attribuiti ("according to <testata>"). Mai nell'hook.
 
+**Scoop (GG, 30 nov 2026):** se negli appunti la notizia ha la riga `Scoop: <testata>`, il fatto principale si dice sempre attribuito, mai come accertato: la voce ha `"scoop": "<testata>"` (o una lista con la sigla, `["Financial Times", "FT"]`), e il nome della testata sta nel titolo o nel sottotitolo della copertina, in un punto di "What happened" ("The Athletic reports..."), in `fonti` e nella prima riga della caption. `costruisci.py` e `controllo.py` si rifiutano di andare avanti se manca. Nel grafico solo i numeri che gli appunti danno come scritti da 2 riprese.
+
 Lunghezza 1.900-2.150 caratteri, mai oltre 2.200. Salva ogni caption in `~/gg/captionN.txt` (N = 1, 2, 3): le controlla `controllo.py` insieme alle slide (lunghezza, prima riga, Key terms, riga Sources, 4-6 hashtag, parole italiane, inviti vietati).
 
 ## 3. L'immagine della copertina

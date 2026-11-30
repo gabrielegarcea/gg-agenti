@@ -1,0 +1,57 @@
+# GG on Sport — elenco delle notizie del giorno dai feed (strumenti/notizie.py).
+#
+# Ogni mattina, prima della Ricerca delle 6:45, legge i feed di strumenti/feed.txt e scrive
+# notizie/AAAA-MM-GG.md sul ramo "notizie" (solo titolo, data, testata, link: mai il testo).
+# Il ramo "notizie" e' separato: non tocca main ne' stabile e non fa partire il collaudo.
+# In prova dal 30 nov 2026: la Ricerca NON lo legge finche' GG non decide di attivarlo.
+
+name: Notizie dai feed
+
+on:
+  schedule:
+    - cron: "40 4 * * *"   # 5:40 ora di Roma d'inverno (6:40 d'estate): le Action programmate possono partire in ritardo
+  workflow_dispatch:
+
+concurrency:
+  group: notizie
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  notizie:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          path: codice
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: defusedxml (lettura sicura dei feed)
+        run: pip install defusedxml==0.7.1
+
+      - name: Ramo notizie
+        run: |
+          git clone --depth 1 --branch notizie "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" uscita \
+            || { git init -b notizie uscita && git -C uscita remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; }
+
+      - name: Leggi i feed
+        run: |
+          mkdir -p uscita/notizie
+          oggi=$(TZ=Europe/Rome date +%F)
+          python3 codice/strumenti/notizie.py codice/strumenti/feed.txt "uscita/notizie/$oggi.md"
+
+      - name: Salva sul ramo notizie
+        run: |
+          cd uscita
+          git config user.name "gg-notizie"
+          git config user.email "actions@users.noreply.github.com"
+          git add notizie
+          git commit -q -m "Notizie dai feed $(TZ=Europe/Rome date +%F)" || { echo "niente di nuovo"; exit 0; }
+          git push origin HEAD:notizie
