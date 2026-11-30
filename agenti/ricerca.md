@@ -163,5 +163,9 @@ Tu sei l'unico dei tre a non consegnare materiale a GG, quindi il tuo messaggio 
 - Il mix degli ultimi 7 giorni compresi i 4 di oggi, una riga: `Mix 7 gg: calcio EU N · basket N (EU N) · calcio mondo N · NFL N · Italia N`. Se una quota è fuori, aggiungi perché in poche parole.
 - Se qualcosa è andato storto (foglio non leggibile, un sotto-agente a vuoto anche dopo il rilancio su Opus, fonti rifiutate, un fatto importante con una sola fonte): una riga per ognuno. I rilanci su Opus riusciti vanno solo nel Log. Se non è andato storto niente, non scrivere nulla in più.
 - La riga `⚠️ Ieri: mancano ...` se il controllo di ieri ha trovato buchi; `📦 Scorta usata: ②` se oggi hai preso un carosello dalla Scorta; `📦 Scorta reel usata` se il reel viene da lì; `⚠️ Appunti INCOMPLETO: <cosa manca>` se la riga STATO non dice PRONTO.
-- Sempre la riga `📦 Scorte: caroselli N pronti, M da approvare · reel N pronti`. Se i pronti sono meno di 5 e ci sono righe da approvare, nel blocco `🔴 COSA DEVI FARE` la riga `• Approva le righe da approvare della Scorta (colonna G: scrivi pronto)`.
+- Sempre la riga `📦 Scorte: caroselli N pronti, M da approvare · reel N pronti`, contata DOPO aver segnato `usato` le righe prese oggi.
+- **Scorta sotto 2:** se la `Scorta` o la `Scorta reel` ha meno di 2 righe `pronto` (sempre contate dopo le righe usate oggi), nel blocco `🔴 COSA DEVI FARE`, prima delle altre azioni, una riga per ogni scorta sotto 2:
+  - `• Scorta caroselli quasi vuota: N pronto → approva le righe da approvare (colonna G: scrivi pronto) o falla riempire in chat` (se non ci sono righe da approvare, la riga finisce con `→ falla riempire in chat`);
+  - `• Scorta reel quasi vuota: N pronto → falla riempire in chat`.
+- Se la `Scorta` ha almeno 2 `pronto` ma meno di 5, e ci sono righe da approvare, nel blocco la riga `• Approva le righe da approvare della Scorta (colonna G: scrivi pronto)`.
 Non mettere la lezione, l'opinione, le fonti o i segnali di rumore: sono negli appunti, e GG non li deve leggere la mattina.
