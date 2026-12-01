@@ -49,7 +49,10 @@ t = []
 for i, x in enumerate(s):
     ultimo = i + 1 == len(s) or s[i + 1]["kind"] != x["kind"] or s[i + 1].get("ci") != x.get("ci")
     if ultimo:   # fine della cover, di ogni capitolo e dell'outro: lo schermo piu' pieno
-        t.append(max(x["start"] + 0.1, x["end"] - 0.25))
+        fine = x["end"] - 0.25
+        if i + 1 < len(s):   # render.js apre la transizione 0.8 s prima del capitolo dopo: l'anteprima va prima
+            fine = min(fine, s[i + 1]["start"] - 0.9)
+        t.append(max(x["start"] + 0.1, fine))
 passi = [x for x in s if x["kind"] == "step"]
 for k in (len(passi) // 4, len(passi) // 2, 3 * len(passi) // 4):   # 3 istanti a meta' frase per i sottotitoli
     if passi:
