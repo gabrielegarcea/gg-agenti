@@ -7,6 +7,7 @@ Questo file lo legge Claude quando lavora in una sessione collegata a questo rep
 - **Il ramo `stabile`** è l'ultimo commit di `main` che ha passato il collaudo: il workflow `.github/workflows/collaudo.yml` a ogni push su `main` fa girare `test/collaudo.sh` sugli esempi di `test/` e, solo se è verde, sposta `stabile` su quel commit. Su `stabile` non si fa mai push a mano.
 - **I prompt delle attività pianificate** (GG – Ricerca, Caroselli, Reel, Full Time, Analista) contengono solo: clona, leggi `comuni.md` + il tuo file, sicurezza, ID. **Mai una regola di lavoro nei prompt.** Se GG chiede un cambiamento, va nei file qui.
 - Una modifica che resta in chat, in un allegato o in un prompt **non esiste**: domani l'agente non la vede.
+- **I workflow con `schedule:` (`notizie.yml`, `monta-reel.yml`) non si toccano dalla sessione.** GitHub fa partire i giri programmati a nome di chi ha modificato per ultimo la riga `cron`; i commit della sessione risultano dell'utente `claude`, che non è collaboratore del repository, e con lui i giri programmati non partono (30 nov 2026: zero giri finché GG non ha modificato lui le righe dal sito). Qualunque modifica a quei file la fa GG dal sito di GitHub, con le istruzioni esatte date dalla sessione.
 
 ## Come si fa una modifica (sempre così)
 1. **Si riscrive, non si rattoppa.** La regola nuova sostituisce quella vecchia nel punto giusto del file. Se contraddice qualcosa altrove (altri file, `REGOLE.md`, `comuni.md`), si corregge anche lì. Mai "il punto X ha la precedenza su...".
