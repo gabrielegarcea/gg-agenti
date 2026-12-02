@@ -1,9 +1,11 @@
 # GG on Sport — monta il reel su GitHub (render del secondo tempo dell'agente Reel).
 #
 # L'agente Reel, dopo il "vai" di GG, carica su Drive un pacchetto (reel.json + voce + foto e loghi,
-# strumenti/reel/pacchetto.py), lo condivide con chi ha il link e aggiunge una riga al foglio
+# strumenti/reel/pacchetto.py), senza condividerlo, e aggiunge una riga al foglio
 # "GG on Sport – Coda reel" (data, tentativo, pacchetto, tipo). Questo workflow ogni 5 minuti
-# legge il foglio (ID nel secret CODA_REEL, mai nei log), monta la prima riga senza release con
+# legge il foglio (ID nel secret CODA_REEL, mai nei log) e il pacchetto con l'account di servizio
+# Google (chiave JSON nel secret GDRIVE_SA_KEY, sola lettura, strumenti/reel/drive.py): l'account
+# vede solo la cartella Appunti del giorno, condivisa con lui da GG. Nessun link pubblico. Monta la prima riga senza release con
 # strumenti/reel/monta.sh e il motore del ramo "stabile" (lo stesso degli agenti), e pubblica la
 # release reel-AAAA-MM-GG-tN (prova-... per le prove) con esito.txt, zone.png e reel.mp4.
 # L'agente scarica da li' e manda il video a GG. Le release piu' vecchie di 3 giorni si cancellano.
@@ -39,11 +41,11 @@ jobs:
         id: coda
         env:
           CODA: ${{ secrets.CODA_REEL }}
+          GG_DRIVE_KEY: ${{ secrets.GDRIVE_SA_KEY }}
         run: |
           [ -n "$CODA" ] || { echo "::error::manca il secret CODA_REEL"; exit 1; }
-          curl -sSfL --retry 2 --max-time 60 -o "$RUNNER_TEMP/coda.csv" \
-            "https://docs.google.com/spreadsheets/d/${CODA}/export?format=csv&gid=0" \
-            || { echo "::error::foglio Coda reel non leggibile (condiviso con chi ha il link?)"; exit 1; }
+          python3 -I strumenti/reel/drive.py "$CODA" "$RUNNER_TEMP/coda.csv" csv \
+            || { echo "::error::foglio Coda reel non leggibile con l'account di servizio (riga ERRORE qui sopra)"; exit 1; }
           gh release list --limit 200 --json tagName -q '.[].tagName' > "$RUNNER_TEMP/release.txt"
           python3 -I strumenti/reel/coda.py "$RUNNER_TEMP/coda.csv" "$RUNNER_TEMP/release.txt" "$(TZ=Europe/Rome date +%F)"
 
@@ -74,14 +76,15 @@ jobs:
         if: steps.coda.outputs.tag
         env:
           PAC: ${{ steps.coda.outputs.id }}
+          GG_DRIVE_KEY: ${{ secrets.GDRIVE_SA_KEY }}
         run: |
           echo "::add-mask::$PAC"
           mkdir -p uscita
-          if curl -sSfL --retry 2 --max-time 300 -o "$RUNNER_TEMP/pacchetto.zip" \
-               "https://drive.usercontent.google.com/download?id=${PAC}&export=download&confirm=t"; then
+          if out=$(python3 -I strumenti/reel/drive.py "$PAC" "$RUNNER_TEMP/pacchetto.zip"); then
+            echo "$out"
             bash strumenti/reel/monta.sh "$RUNNER_TEMP/pacchetto.zip" uscita || true
           else
-            echo "ERRORE scarico del pacchetto da Drive (file non condiviso con chi ha il link, o cestinato)" > uscita/esito.txt
+            echo "ERRORE scarico del pacchetto da Drive: ${out#ERRORE: }" > uscita/esito.txt
           fi
           echo "--- esito"; cat uscita/esito.txt
 
