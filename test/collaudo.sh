@@ -112,6 +112,9 @@ echo "reel-2026-12-01-t1" >> "$HOME/release.txt"
 out=$(python3 -I "$REPO/strumenti/reel/coda.py" "$HOME/coda.csv" "$HOME/release.txt" 2026-11-30 2>&1); echo "$out"
 echo "$out" | grep -q 'niente da montare' || ko "coda.py rimonta una riga gia' fatta o accetta un ID non valido"
 
+passo "drive.py (lettura da Drive con l'account di servizio, senza rete)"
+esegui python3 -I "$REPO/strumenti/reel/drive.py" --prova
+
 echo
 if [ "$FALLITI" -eq 0 ]; then
   echo "COLLAUDO OK"

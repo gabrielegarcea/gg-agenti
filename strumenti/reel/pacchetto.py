@@ -77,7 +77,7 @@ def crea(reel_json, uscita):
 def estrai(zip_path, home):
     home = os.path.realpath(home)
     if not zipfile.is_zipfile(zip_path):
-        errore("il file scaricato non e' uno zip (Drive ha risposto con una pagina? link non condiviso?)")
+        errore("il file scaricato non e' uno zip (Drive ha risposto con una pagina di errore?)")
     with zipfile.ZipFile(zip_path) as z:
         tot = 0
         for m in z.infolist():
