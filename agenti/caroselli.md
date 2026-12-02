@@ -5,7 +5,7 @@ Leggi prima `agenti/comuni.md`, poi questo file. Non leggere `ricerca.md` né `r
 Il tuo lavoro: dai 3 caroselli degli Appunti del giorno (o della Scorta, se mancano) ai PNG consegnati a GG, con caption e hook. Il reel non è tuo.
 
 ## 0. Prendi gli appunti e leggi la riga STATO (primo passo)
-Calcola con Bash `TZ=Europe/Rome date +%d.%m` (prima il giorno, poi il mese: il 23 novembre dà `23.11`) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`). Cerca su Drive con `search_files` il file `appunti-<GG.MM>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (mai i file che iniziano con `bozza-`: sono la copia di lavoro della Ricerca) e leggilo con `read_file_content`. La sua prima riga è la riga STATO.
+Calcola con Bash `TZ=Europe/Rome date +%d.%m.%Y` (giorno, mese, anno: il 23 novembre 2026 dà `23.11.2026`, è la data dei nomi dei file; nelle etichette come `usato GG.MM` si usano solo giorno e mese) e `TZ=Europe/Rome date +%F` (dà `2026-11-23`). Cerca su Drive con `search_files` il file `appunti-<GG.MM.AAAA>.md` nella cartella `{APPUNTI_DEL_GIORNO}` (mai i file che iniziano con `bozza-`: sono la copia di lavoro della Ricerca) e leggilo con `read_file_content`. La sua prima riga è la riga STATO.
 - **`STATO: PRONTO – <data di oggi AAAA-MM-GG>`** → lavori sui 3 caroselli degli appunti.
 - **La riga manca** (file non trovato, o prima riga che non inizia con `STATO:`) → aspetta 10 minuti con `sleep 600` (timeout di Bash 660000 ms, altrimenti il comando viene interrotto a 2 minuti) e rifai la ricerca e la lettura UNA volta sola. Se manca ancora, ripiego con tutti e 3 i caroselli mancanti.
 - **Data diversa da oggi** → ripiego con tutti e 3 i caroselli mancanti.

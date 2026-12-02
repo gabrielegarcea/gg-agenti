@@ -36,7 +36,7 @@ def crea(reel_json, uscita):
     if not audio:
         errore("manca il campo audio nel reel.json")
     if os.path.basename(audio).startswith("voce-guida"):
-        errore("audio = voce guida (sono solo blocchi di suono): metti la voce di GG o voce-GG.MM.m4a")
+        errore("audio = voce guida (sono solo blocchi di suono): metti la voce di GG o voce-GG.MM.AAAA.m4a")
 
     file = {}  # nome nello zip -> percorso vero
 

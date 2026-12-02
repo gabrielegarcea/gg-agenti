@@ -88,7 +88,7 @@ Questo repository è l'UNICA fonte delle tue istruzioni: il prompt dell'attivit�
 Non hai accesso in scrittura: non fare mai commit né push e non modificare nessun file in `~/gg-agenti`. Quello che va aggiunto al repository (loghi nuovi) lo elenchi nel messaggio finale.
 
 ## Appunti del giorno (il passaggio di consegne)
-I tre agenti della giornata si parlano con un unico file su Drive, nella cartella "Appunti del giorno" (`{APPUNTI_DEL_GIORNO}`): `appunti-GG.MM.md`, scritto dalla Ricerca e letto da Caroselli e Reel. Contiene le 4 notizie scelte, i fatti verificati con le fonti, il contesto per le caption, l'opinione dal Codice e il format del reel di turno. Chi legge NON rifà le ricerche: se un dato manca, lo cerca solo per quel dato. I file che iniziano con `bozza-` sono la copia di lavoro della Ricerca: non li legge nessun altro.
+I tre agenti della giornata si parlano con un unico file su Drive, nella cartella "Appunti del giorno" (`{APPUNTI_DEL_GIORNO}`): `appunti-GG.MM.AAAA.md` (sempre con l'anno), scritto dalla Ricerca e letto da Caroselli e Reel. Contiene le 4 notizie scelte, i fatti verificati con le fonti, il contesto per le caption, l'opinione dal Codice e il format del reel di turno. Chi legge NON rifà le ricerche: se un dato manca, lo cerca solo per quel dato. I file che iniziano con `bozza-` sono la copia di lavoro della Ricerca: non li legge nessun altro.
 
 **La riga STATO.** La prima riga del file dice se il passaggio di consegne è riuscito:
 - `STATO: PRONTO – AAAA-MM-GG`: ci sono i 3 caroselli e il reel di domani;

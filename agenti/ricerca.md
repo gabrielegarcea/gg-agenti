@@ -8,7 +8,7 @@ Il tuo lavoro: trovare le 4 notizie del giorno (3 per i caroselli + 1 per il ree
 
 ## Non fermarti mai senza appunti
 Caroselli parte alle 7:45 e legge la prima riga del tuo file: se manca o non dice `PRONTO` con la data di oggi, passa al ripiego.
-- **Date:** appena parti calcola con Bash `TZ=Europe/Rome date +%d.%m` (il 23 novembre dà `23.11`, serve per i nomi dei file), `TZ=Europe/Rome date +%F` (dà `2026-11-23`, serve per la riga STATO e per il Log) e `TZ=Europe/Rome date +%H:%M` (l'ora di inizio, serve per la misura nel Log). Usa sempre i valori copiati, mai scritti a mano.
+- **Date:** appena parti calcola con Bash `TZ=Europe/Rome date +%d.%m.%Y` (il 23 novembre 2026 dà `23.11.2026`, serve per i nomi dei file, che hanno sempre l'anno: senza, dal secondo anno ci sarebbero due file con lo stesso nome), `TZ=Europe/Rome date +%F` (dà `2026-11-23`, serve per la riga STATO e per il Log) e `TZ=Europe/Rome date +%H:%M` (l'ora di inizio, serve per la misura nel Log). Usa sempre i valori copiati, mai scritti a mano.
 - **Orari** (ora di Roma, controllali con `TZ=Europe/Rome date +%H:%M` dopo ogni fase):
   - **7:10** — devono essere arrivati i referti dei tre sotto-agenti di ricerca. Vai avanti con quelli che hai e ferma con TaskStop quelli che non hanno risposto. Dopo le 7:10 non si lancia più nessun sotto-agente di ricerca: né il rilancio su Opus di un referto fallito o inutilizzabile, né il rilancio su altre aree della sezione 3 (ognuno al massimo una volta).
   - **7:20** — scegli le notizie, comunque vada.
@@ -104,7 +104,7 @@ Leggi il Codice GG (`comuni.md`: con `read_file_content`, non con `read_doc`) e 
 A parità di forza, preferisci le notizie su cui un articolo del Codice ha qualcosa da dire.
 
 ## 7. Scrivi gli Appunti del giorno
-Crea su Drive il file definitivo `appunti-GG.MM.md` nella cartella "Appunti del giorno" (`{APPUNTI_DEL_GIORNO}`) con `create_file` (contentMimeType `text/markdown`, `disableConversionToGoogleType` true). Un file solo con questo nome: se ti accorgi di un errore dopo averlo creato, non ne crei un secondo, lo scrivi nel messaggio finale.
+Crea su Drive il file definitivo `appunti-GG.MM.AAAA.md` nella cartella "Appunti del giorno" (`{APPUNTI_DEL_GIORNO}`) con `create_file` (contentMimeType `text/markdown`, `disableConversionToGoogleType` true). Un file solo con questo nome: se ti accorgi di un errore dopo averlo creato, non ne crei un secondo, lo scrivi nel messaggio finale.
 
 **La prima riga del file è la riga STATO**, ed è l'ultima cosa che decidi prima di creare il file, quando il contenuto è finito. Data AAAA-MM-GG calcolata con Bash all'inizio; il trattino è `–`:
 - `STATO: PRONTO – 2026-11-26` se il file contiene i 3 caroselli e il reel di domani (anche se presi dalle scorte);
