@@ -7,9 +7,10 @@ lo stile (scritto nell'archivio) con i numeri, e a fine mese si tiene quello che
 Uso:  python3 stile.py AAAA-MM-GG          (la data di PUBBLICAZIONE del reel)
 Stampa un blocco JSON da copiare nel reel.json e la riga "Stile:" da mettere nell'archivio.
 
-Ogni famiglia (transizione, camera, sottotitoli, ...) ha il suo ordine mescolato una volta per sempre
+Ogni famiglia (transizione, camera, sfondo, ...) ha il suo ordine mescolato una volta per sempre
 (seme fisso) e avanza di uno al giorno: lo stesso effetto torna solo dopo che sono passati tutti gli altri.
 I titoli dei capitoli NON ruotano (GG, 20 nov 2026): sempre "rise", in Anton.
+I sottotitoli non ci sono: li mette GG con Instagram Edits.
 """
 import datetime, json, os, random, sys
 
@@ -38,7 +39,7 @@ def main():
     testo = famiglia(cat, "text", "testo")
     s = {
         "style": {"titles": TITOLI, "transition": pick("trans", "trans"),
-                  "camera": pick("cam", "cam"), "kar": pick("kar", "kar"),
+                  "camera": pick("cam", "cam"),
                   "bg": pick("bg", "bg"), "bgOpts": {"o": 0.5}},
         "cover.anim": pick("text", "cover"),
         "text.anim": testo[(k + 7) % len(testo)],
@@ -47,7 +48,7 @@ def main():
     }
     print(json.dumps(s, indent=1))
     st = s["style"]
-    print("Stile: titoli=%s; transizione=%s; camera=%s; sottotitoli=%s; sfondo=%s; copertina=%s; righe=%s; numero=%s; entrate=%s"
-          % (st["titles"], st["transition"], st["camera"], st["kar"], st["bg"], s["cover.anim"], s["text.anim"], s["bignum.anim"], s["enter"]))
+    print("Stile: titoli=%s; transizione=%s; camera=%s; sfondo=%s; copertina=%s; righe=%s; numero=%s; entrate=%s"
+          % (st["titles"], st["transition"], st["camera"], st["bg"], s["cover.anim"], s["text.anim"], s["bignum.anim"], s["enter"]))
 
 main()

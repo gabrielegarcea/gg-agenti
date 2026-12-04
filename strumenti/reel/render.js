@@ -469,8 +469,8 @@ window.draw = function (t) {
     ops.forEach((o, i) => o.classList.toggle('sel', i === sel));
     const nt = outro.querySelector('.note'); if (nt) { const p = ease((t - a - 0.9 - order.length * 0.6) / 0.7); nt.style.clipPath = 'inset(0 ' + (100 - p * 100) + '% 0 0)'; }
   }
-  drawKar(t);
-  kar.style.visibility = looping ? 'hidden' : 'visible';
+  // Niente sottotitoli nel video (GG): li mette lui con Instagram Edits. La parte bassa a sinistra resta vuota per quelli.
+  kar.style.display = 'none';
   drawTrans(t, active);
   if (fxbg) FX.bg[ST.bg].draw(fxbg, t, { active, cover, outro });
 };

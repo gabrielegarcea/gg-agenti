@@ -29,6 +29,8 @@ with open(coda, encoding="utf-8", newline="") as f:
             continue
         riga = [c.strip() for c in riga] + [""] * 4
         data, tent, pac, tipo = riga[:4]
+        if re.fullmatch(r"\d{5}", data):   # Sheets ha trasformato "AAAA-MM-GG" in un numero di serie (giorni dal 30/12/1899)
+            data = (datetime.date(1899, 12, 30) + datetime.timedelta(days=int(data))).isoformat()
         if not (DATA.match(data) and tent.isdigit() and 1 <= int(tent) <= 9 and ID.match(pac) and tipo in TIPI):
             print("riga %d saltata: valori non validi" % n, file=sys.stderr)
             continue

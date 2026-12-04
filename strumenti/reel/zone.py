@@ -6,8 +6,8 @@ Uso:
 
 Schema di GG (4 nov 2026, ribadito il 10 nov): 250 px in alto, 320 in basso,
 120 ai lati, e la colonna dei pulsanti (like, commenti, condividi) da 768 px
-in basso a DESTRA. La colonna e' solo a destra: la parte bassa a sinistra si
-usa (li' stanno i sottotitoli).
+in basso a DESTRA. La colonna e' solo a destra: la parte bassa a sinistra
+resta libera (li' GG mette i sottotitoli con Instagram Edits).
 
 Le zone morte escono in rosso trasparente. Se un testo, un numero o un
 grafico tocca il rosso, il reel e' da correggere. Il foglio mette le

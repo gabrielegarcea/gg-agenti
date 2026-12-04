@@ -31,7 +31,7 @@ passo "estrai il pacchetto"
 python3 -I "$REPO/strumenti/reel/pacchetto.py" estrai "$PAC" "$HOME" >> "$LOG" 2>&1 || fallito "pacchetto"
 cd "$HOME/ggm"
 
-passo "align.py (sottotitoli sulla voce)"
+passo "align.py (tempi sulla voce)"
 python3 align.py lavoro/reel.json lavoro/timeline.json >> "$LOG" 2>&1 || fallito "align.py"
 if grep -q 'uso timing.py' "$LOG"; then SOTT="frase per frase (timing.py: librosa o espeak-ng mancanti)"
 else SOTT="parola per parola (align.py)"; fi
@@ -54,7 +54,7 @@ for i, x in enumerate(s):
             fine = min(fine, s[i + 1]["start"] - 0.9)
         t.append(max(x["start"] + 0.1, fine))
 passi = [x for x in s if x["kind"] == "step"]
-for k in (len(passi) // 4, len(passi) // 2, 3 * len(passi) // 4):   # 3 istanti a meta' frase per i sottotitoli
+for k in (len(passi) // 4, len(passi) // 2, 3 * len(passi) // 4):   # 3 istanti a meta' frase
     if passi:
         x = passi[min(k, len(passi) - 1)]; t.append((x["start"] + x["end"]) / 2)
 print(",".join("%.2f" % v for v in sorted(set(round(v, 2) for v in t))))
@@ -80,9 +80,9 @@ AVVISI=$(grep -c '^AVVISO' lavoro/controllo.txt || true)
 {
   echo "OK"
   echo "durata: ${DUR%.*} s"
-  echo "sottotitoli: $SOTT"
+  echo "tempi: $SOTT"
   echo "controllo: 0 errori, $AVVISI avvisi"
   echo "anteprime in zone.png: $ISTANTI"
   grep '^AVVISO' lavoro/controllo.txt || true
 } > "$OUT/esito.txt"
-echo "OK (${DUR%.*} s, sottotitoli $SOTT)"
+echo "OK (${DUR%.*} s, tempi $SOTT)"
