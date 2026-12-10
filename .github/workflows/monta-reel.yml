@@ -103,6 +103,5 @@ jobs:
       - name: Cancella le release dei reel piu' vecchie di 3 giorni
         if: always()
         run: |
-          gh release list --limit 200 --json tagName,createdAt \
-            -q '.[] | select((.tagName | test("^(reel|prova)-")) and (.createdAt < (now - 259200 | todate))) | .tagName' |
-          while read -r t; do gh release delete "$t" --cleanup-tag -y && echo "cancellata $t"; done
+                    gh release list --limit 200 --json tagName,publishedAt \
+            -q '.[] | select((.tagName | test("^(reel|prova)-")) and (.publishedAt < (now - 259200 | todate))) | .tagName' |
