@@ -44,3 +44,7 @@
 ## 2026-12-04 — Reel senza sottotitoli; coda reel con la data diventata numero
 - **Sottotitoli (GG):** il video del reel esce senza sottotitoli, li mette GG con Instagram Edits. `render.js` non li disegna più (anche se il reel.json ha `kar`), `stile.py` non ruota più la famiglia sottotitoli, istruzioni in `reel.md`, `REGOLE.md`, `SCHEMA.md`, `analista.md` riscritte. La parte bassa a sinistra resta libera per i sottotitoli di Edits. Fino a oggi la regola non era scritta da nessuna parte.
 - **Bug coda reel:** il 4 dic l'agente ha scritto la data `2026-12-05` con `append_values` e Sheets l'ha trasformata nel numero di serie `46361`; `coda.py` scartava la riga come "valori non validi" e GitHub non ha mai montato il reel (l'agente è andato in riserva dopo 36 minuti). `coda.py` ora riconverte il numero di serie in data.
+- **29 dic 2026** — Extra Time: i video costruiti (GG), dopo il pilota su Kobe e la peak-end rule.
+  - Nuovo `agenti/extra-time.md` (ricetta, stile, regole sulle immagini, procedura) e `strumenti/extra/`. Si fanno in chat: nessuna attività pianificata e nessun file degli agenti della mattina toccato.
+  - Prova: il pilota rifatto da zero con il motore riutilizzabile e una voce rigenerata (durate diverse), 85,6 secondi, nessun errore.
+  - GG ha scelto di usare clip di partite e trasmissioni in questi video, sapendo che possono essere bloccati.
