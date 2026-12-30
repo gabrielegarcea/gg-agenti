@@ -48,3 +48,4 @@
   - Nuovo `agenti/extra-time.md` (ricetta, stile, regole sulle immagini, procedura) e `strumenti/extra/`. Si fanno in chat: nessuna attività pianificata e nessun file degli agenti della mattina toccato.
   - Prova: il pilota rifatto da zero con il motore riutilizzabile e una voce rigenerata (durate diverse), 85,6 secondi, nessun errore.
   - GG ha scelto di usare clip di partite e trasmissioni in questi video, sapendo che possono essere bloccati.
+- **30 dic 2026** — Extra Time: `voce.py --intera` monta una registrazione unica (GG o ElevenLabs) riconoscendo le frasi dalle pause; caption e 3 hook nella consegna. Provato sul pilota con la voce ElevenLabs mandata da GG: 39 parti su 39, nessun errore.

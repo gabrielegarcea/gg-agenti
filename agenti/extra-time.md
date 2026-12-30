@@ -53,14 +53,17 @@ mkdir -p ~/extra/<nome>/materiale            # copia qui clip e foto con nomi co
 python3 $X/fogli.py clip.mp4 foglio.jpg       # guarda la clip; poi 2-3 fotogrammi al secondo sui tratti buoni
 python3 $X/scontorno.py foto.jpg materiale/nome.png x y l a    # e GUARDA nome_controllo.jpg
 python3 $X/voce.py <cartella piper>           # da frasi.json a voce.wav e tempi.json (Piper: reel.md, punto 4b)
+python3 $X/voce.py --intera registrazione.mp3  # al posto della riga sopra: voce registrata da GG o fatta con ElevenLabs, in un file solo
 python3 lib.py $X                             # solo se usi la libreria dei reel (vedi l'esempio)
 EXTRA=$X python3 film.py prova 0.1 3 8 15 ... # guarda prova.jpg PRIMA del render
 EXTRA=$X python3 film.py video                # video.mp4, circa 5 minuti per 85 secondi: timeout di Bash 600000
 ```
+**Voce definitiva:** con il video approvato, manda a GG anche l'audio con la sola voce: lui la rifà e la rimanda in un file unico. `voce.py --intera` riconosce le frasi dalle pause: controlla la tabella che stampa, poi rilancia `lib.py` e `film.py`. Il montaggio si adatta da solo.
+
 Servono `opencv-python`, `numpy`, `Pillow`, `ffmpeg` e, per la libreria, `playwright`. L'audio originale di una clip si trova misurando il volume parola per parola (`pocketsphinx` aiuta): Claude non sente i suoni, quindi lo dice a GG.
 
 **C. Il film.** Parti da `strumenti/extra/esempi/kobe-60/` (`frasi.json`, `lib.py`, `film.py`): copia e cambia. **I tempi si agganciano sempre alle frasi** (`inizio(n)`, `fine(n)`, `w(n)`), mai numeri scritti a mano: così, se cambia la voce o si aggiunge una frase, il montaggio si sposta da solo. Mattoni pronti in `motore.py`: `pieno`, `quadro`, `fotografia`, `dietro` (numero dietro la persona), `cartello`, `scaletta`, `numero`, `partitella`, `giri_di_campo`, `libreria`, `finale`; tutto il resto si disegna con `@scena`. Un mattone nuovo che serve due volte si aggiunge a `motore.py`.
 
 **D. Controllo.** `film.py` stampa `ERRORE` (buchi fra le scene: da correggere sempre) e `AVVISO` (scritte fuori zona o troppo brevi). Poi guarda un foglio del video finito, un fotogramma ogni 1,5-2 secondi: scritte leggibili sullo sfondo, inizio di ogni clip senza lo stacco della scena prima, niente facce coperte. Audio: circa -14 LUFS, picco sotto -1 dB.
 
-**E. Consegna.** Il video con `SendUserFile`, poi in poche righe: cosa c'è, cosa non hai potuto verificare (sincronia, passaggi audio), quali affermazioni sono opinione. Chiedi in che secondo si è annoiato. Quando GG approva: riga della scheda `Idee video` a `fatto` con la data, `frasi.json` e `film.py` in `strumenti/extra/esempi/<nome>/` solo se insegnano qualcosa di nuovo.
+**E. Consegna.** Il video con `SendUserFile`, poi in poche righe: cosa c'è, cosa non hai potuto verificare (sincronia, passaggi audio), quali affermazioni sono opinione. Con il video vanno anche la caption in un blocco di codice (2-3 righe più 3-5 hashtag) e 3 hook per i Trial Reels, massimo 12 parole l'uno, come in `reel.md`. Alla prima versione chiedi in che secondo si è annoiato. Quando GG approva: riga della scheda `Idee video` a `fatto` con la data, `frasi.json` e `film.py` in `strumenti/extra/esempi/<nome>/` solo se insegnano qualcosa di nuovo.

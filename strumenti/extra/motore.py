@@ -22,7 +22,8 @@ def sposta(s): _o[0] = s
 def inizio(n): return TEMPI[n][0] - _o[0]
 def fine(n): return TEMPI[n][1] - _o[0]
 def w(n):
-    a, b, s = TEMPI[n]; L = [len(x) + 1.5 for x in s.split()]; c = np.cumsum([0] + L[:-1]) / sum(L)
+    if len(TEMPI[n]) > 3 and TEMPI[n][3]: return [x - _o[0] for x in TEMPI[n][3]]
+    a, b, s = TEMPI[n][:3]; L = [len(x) + 1.5 for x in s.split()]; c = np.cumsum([0] + L[:-1]) / sum(L)
     return [a + (b - a) * x - _o[0] for x in c]
 ease = lambda x: 1 - (1 - min(max(x, 0), 1)) ** 3
 
